@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<title>Emilias Australien</title>
+<meta name="theme-color" content="#e0663f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Australien">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{
+  --bg:#fff7ef; --card:#ffffff; --ink:#2b1a14; --muted:#8a7468;
+  --accent:#e0663f; --accent2:#f29a4a; --deep:#8c2e1e; --ocean:#1f8a8a;
+  --line:#f0e2d6; --ok:#2e9a5b;
+  --safe-top:env(safe-area-inset-top); --safe-bot:env(safe-area-inset-bottom);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Rounded","Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+body{min-height:100vh;overscroll-behavior-y:contain}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,textarea,select{font:inherit;color:inherit}
+.hidden{display:none!important}
+
+/* Header */
+header{position:sticky;top:0;z-index:10;padding:calc(var(--safe-top) + 14px) 20px 14px;
+  background:linear-gradient(135deg,var(--accent2),var(--accent) 60%,var(--deep));color:#fff;
+  box-shadow:0 4px 20px rgba(140,46,30,.18)}
+header h1{margin:0;font-size:22px;letter-spacing:.2px}
+header p{margin:2px 0 0;opacity:.9;font-size:14px}
+.progress{margin-top:12px;height:10px;border-radius:99px;background:rgba(255,255,255,.3);overflow:hidden}
+.progress>div{height:100%;background:#fff;border-radius:99px;transition:width .6s ease}
+
+main{padding:16px 16px calc(var(--safe-bot) + 110px);max-width:640px;margin:0 auto}
+
+/* Chips */
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;padding:8px 14px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-size:14px;font-weight:600;color:var(--muted)}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+/* Missions */
+.mission{display:flex;align-items:center;gap:14px;background:var(--card);border-radius:18px;padding:14px;margin-bottom:10px;
+  box-shadow:0 1px 3px rgba(43,26,20,.06);border:1px solid var(--line);width:100%;text-align:left;transition:transform .15s}
+.mission:active{transform:scale(.98)}
+.mission .em{font-size:30px;width:52px;height:52px;display:grid;place-items:center;background:var(--bg);border-radius:14px;flex:0 0 auto;overflow:hidden}
+.mission .em img{width:100%;height:100%;object-fit:cover}
+.mission .t{font-weight:700;font-size:16px;line-height:1.25}
+.mission .c{font-size:13px;color:var(--muted);margin-top:2px}
+.mission .chk{margin-left:auto;flex:0 0 auto;width:28px;height:28px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:15px}
+.mission.done .chk{background:var(--ok);border-color:var(--ok);color:#fff}
+.mission.done .t{color:var(--muted)}
+.addbtn{width:100%;padding:14px;border-radius:18px;border:2px dashed #e6cbb6;color:var(--deep);font-weight:700;margin-top:6px}
+
+/* Feed */
+.post{background:var(--card);border-radius:22px;overflow:hidden;margin-bottom:18px;border:1px solid var(--line);box-shadow:0 2px 8px rgba(43,26,20,.06)}
+.post .ph{display:flex;align-items:center;gap:10px;padding:12px 14px}
+.avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--accent2),var(--deep));color:#fff;display:grid;place-items:center;font-weight:800;flex:0 0 auto}
+.post .who{font-weight:700;font-size:15px}
+.post .when{font-size:12px;color:var(--muted)}
+.post .tag{margin-left:auto;font-size:12px;font-weight:700;background:#fdeee3;color:var(--deep);padding:5px 10px;border-radius:99px;max-width:45%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.post img.main{width:100%;display:block;background:#f3e6da;min-height:200px;object-fit:cover}
+.post .cap{padding:12px 14px 4px;font-size:15px;line-height:1.4;white-space:pre-wrap}
+.post .acts{display:flex;gap:18px;padding:8px 14px;align-items:center}
+.post .acts button{display:flex;align-items:center;gap:6px;font-weight:700;color:var(--muted);font-size:15px}
+.post .acts .liked{color:#e0364f}
+.post .acts .heart{font-size:22px;transition:transform .2s}
+.post .acts .liked .heart{transform:scale(1.15)}
+.post .del{margin-left:auto;font-size:13px}
+.comments{padding:0 14px 12px}
+.cm{font-size:14px;margin:6px 0;line-height:1.35}
+.cm b{margin-right:4px}
+.cform{display:flex;gap:8px;margin-top:8px}
+.cform input{flex:1;padding:10px 12px;border-radius:99px;border:1px solid var(--line);background:var(--bg);outline:none}
+.cform button{color:var(--accent);font-weight:800;padding:0 6px}
+.empty{text-align:center;color:var(--muted);padding:50px 20px;line-height:1.5}
+.empty .big{font-size:52px}
+
+/* Nav */
+nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-top:1px solid var(--line);display:flex;justify-content:space-around;align-items:center;padding:8px 8px calc(var(--safe-bot) + 8px)}
+nav button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:700;color:var(--muted);padding:4px 14px}
+nav button .i{font-size:23px}
+nav button.on{color:var(--accent)}
+nav .fab{width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,var(--accent2),var(--accent));color:#fff;font-size:30px;
+  margin-top:-34px;box-shadow:0 8px 20px rgba(224,102,63,.45);display:grid;place-items:center;padding:0}
+
+/* Sheet */
+.backdrop{position:fixed;inset:0;background:rgba(43,26,20,.45);z-index:40;opacity:0;pointer-events:none;transition:opacity .25s}
+.backdrop.open{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--bg);border-radius:26px 26px 0 0;max-height:90vh;overflow-y:auto;
+  padding:10px 20px calc(var(--safe-bot) + 24px);transform:translateY(105%);transition:transform .3s cubic-bezier(.2,.9,.3,1);max-width:640px;margin:0 auto}
+.sheet.open{transform:translateY(0)}
+.grab{width:44px;height:5px;border-radius:9px;background:#dcc7b8;margin:4px auto 14px}
+.sheet h2{margin:0 0 6px;font-size:22px}
+.sheet .bigem{font-size:56px;text-align:center}
+.sheet p.d{color:var(--muted);line-height:1.45;margin:6px 0 16px}
+label.l{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
+.field{width:100%;padding:13px 14px;border-radius:14px;border:1px solid var(--line);background:#fff;outline:none;font-size:16px}
+textarea.field{min-height:90px;resize:vertical}
+.btn{width:100%;padding:15px;border-radius:16px;background:linear-gradient(135deg,var(--accent2),var(--accent));color:#fff;font-weight:800;font-size:17px;margin-top:18px;box-shadow:0 6px 16px rgba(224,102,63,.35)}
+.btn:disabled{opacity:.55}
+.btn.ghost{background:#fff;color:var(--deep);box-shadow:none;border:1px solid var(--line)}
+.pickimg{width:100%;aspect-ratio:4/3;border-radius:18px;border:2px dashed #e6cbb6;display:grid;place-items:center;color:var(--muted);font-weight:700;overflow:hidden;background:#fff;text-align:center}
+.pickimg img{width:100%;height:100%;object-fit:cover}
+.thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.thumbs img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px}
+.err{color:#c0392b;font-size:14px;margin-top:10px;min-height:18px}
+
+/* Onboarding */
+#onboard{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:calc(var(--safe-top) + 30px) 26px calc(var(--safe-bot) + 30px);
+  background:linear-gradient(180deg,#ffb36b 0%,var(--accent) 45%,var(--deep) 100%);color:#fff}
+#onboard .logo{font-size:72px;text-align:center}
+#onboard h1{text-align:center;margin:8px 0 4px;font-size:30px}
+#onboard p{text-align:center;opacity:.92;margin:0 0 26px;line-height:1.45}
+#onboard .field{color:var(--ink);border:0}
+#onboard label.l{color:#fff}
+#onboard .btn{background:#fff;color:var(--deep);box-shadow:0 8px 20px rgba(0,0,0,.2)}
+#onboard .err{color:#fff;font-weight:700;text-align:center}
+
+/* Me */
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin-bottom:14px}
+.card h3{margin:0 0 8px}
+.card p,.card li{color:var(--muted);line-height:1.5;font-size:15px}
+.stat{display:flex;gap:10px}
+.stat div{flex:1;text-align:center;background:var(--bg);border-radius:14px;padding:12px 4px}
+.stat b{display:block;font-size:24px;color:var(--deep)}
+.stat span{font-size:12px;color:var(--muted);font-weight:700}
+
+.toast{position:fixed;left:50%;top:calc(var(--safe-top) + 14px);transform:translate(-50%,-150%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:99px;
+  font-weight:700;z-index:100;transition:transform .35s cubic-bezier(.2,.9,.3,1);max-width:90vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+.confetti{position:fixed;top:-20px;font-size:26px;z-index:90;pointer-events:none;animation:fall 2.4s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:.7}}
+.spin{display:inline-block;width:18px;height:18px;border:3px solid rgba(255,255,255,.5);border-top-color:#fff;border-radius:50%;animation:sp 0.8s linear infinite;vertical-align:-3px}
+@keyframes sp{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+
+<!-- Onboarding -->
+<section id="onboard" class="hidden">
+  <div class="logo">🦘</div>
+  <h1>Emilias Australien</h1>
+  <p>Uppdrag, äventyr och hälsningar<br>från andra sidan jorden.</p>
+  <label class="l" for="obName">Ditt namn</label>
+  <input id="obName" class="field" placeholder="T.ex. Christopher" autocomplete="name">
+  <label class="l" for="obCode">Kod</label>
+  <input id="obCode" class="field" placeholder="Koden du fått" autocapitalize="none" autocorrect="off" spellcheck="false">
+  <button id="obGo" class="btn">Kör! 🌏</button>
+  <div id="obErr" class="err"></div>
+</section>
+
+<!-- App -->
+<section id="app" class="hidden">
+  <header>
+    <h1 id="hTitle">Uppdrag</h1>
+    <p id="hSub"></p>
+    <div class="progress" id="hProg"><div id="hBar" style="width:0%"></div></div>
+  </header>
+  <main>
+    <div id="vMissions"></div>
+    <div id="vFeed" class="hidden"></div>
+    <div id="vMe" class="hidden"></div>
+  </main>
+  <nav>
+    <button data-v="Missions" class="on"><span class="i">🗺️</span>Uppdrag</button>
+    <button id="fab" class="fab hidden" aria-label="Ladda upp">📸</button>
+    <button data-v="Feed"><span class="i">💌</span>Flöde</button>
+    <button data-v="Me"><span class="i">👤</span>Jag</button>
+  </nav>
+</section>
+
+<div class="backdrop" id="backdrop"></div>
+<div class="sheet" id="sheet"><div class="grab"></div><div id="sheetBody"></div></div>
+<div class="toast" id="toast"></div>
+<input type="file" id="fileInput" accept="image/*" class="hidden">
+
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+const SUPABASE_URL = 'https://ptehgtkksndhnbcohbht.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_3MM5tiA3E0AP8QBFak4rEg_Q1QyICIY';
+const sb = createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: true, autoRefreshToken: true } });
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const S = { uid:null, me:null, missions:[], posts:[], likes:[], comments:[], members:{}, urls:{}, cat:'Alla', view:'Missions' };
+
+/* ---------- Hjälp ---------- */
+function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'),2600); }
+function confetti(){ const e=['🎉','🦘','🐨','⭐','🌏','✨','🏄']; for(let i=0;i<28;i++){ const d=document.createElement('div'); d.className='confetti'; d.textContent=e[i%e.length];
+  d.style.left=Math.random()*100+'vw'; d.style.animationDelay=Math.random()*0.6+'s'; document.body.appendChild(d); setTimeout(()=>d.remove(),3200);} }
+function ago(ts){ const s=(Date.now()-new Date(ts))/1000;
+  if(s<60) return 'nyss'; if(s<3600) return Math.floor(s/60)+' min sedan'; if(s<86400) return Math.floor(s/3600)+' tim sedan';
+  if(s<86400*7) return Math.floor(s/86400)+' d sedan';
+  return new Date(ts).toLocaleDateString('sv-SE',{day:'numeric',month:'short'}); }
+const initials = n => (n||'?').trim().charAt(0).toUpperCase();
+const nameOf = uid => S.members[uid]?.name || 'Någon';
+const isEmilia = () => S.me?.role === 'emilia';
+const emiliaName = () => Object.values(S.members).find(m=>m.role==='emilia')?.name || 'Emilia';
+
+function openSheet(html){ $('#sheetBody').innerHTML=html; $('#sheet').classList.add('open'); $('#backdrop').classList.add('open'); }
+function closeSheet(){ $('#sheet').classList.remove('open'); $('#backdrop').classList.remove('open'); }
+$('#backdrop').onclick = closeSheet;
+
+/* ---------- Start ---------- */
+async function boot(){
+  const { data:{ session } } = await sb.auth.getSession();
+  if(session){
+    S.uid = session.user.id;
+    const { data } = await sb.from('members').select('*').eq('user_id', S.uid).maybeSingle();
+    if(data){ S.me = data; return startApp(); }
+  }
+  $('#onboard').classList.remove('hidden');
+}
+
+$('#obGo').onclick = async () => {
+  const name=$('#obName').value.trim(), code=$('#obCode').value.trim(), btn=$('#obGo');
+  $('#obErr').textContent='';
+  if(!name || !code){ $('#obErr').textContent='Fyll i både namn och kod 🙂'; return; }
+  btn.disabled=true; btn.innerHTML='<span class="spin" style="border-top-color:var(--deep)"></span>';
+  try{
+    let { data:{ session } } = await sb.auth.getSession();
+    if(!session){ const r = await sb.auth.signInAnonymously(); if(r.error) throw r.error; session=r.data.session; }
+    S.uid = session.user.id;
+    const { error } = await sb.rpc('join_with_code', { p_code:code, p_name:name });
+    if(error) throw new Error(error.message.includes('Fel kod') ? 'Fel kod – testa igen!' : error.message);
+    const { data } = await sb.from('members').select('*').eq('user_id', S.uid).single();
+    S.me = data; $('#onboard').classList.add('hidden'); startApp(true);
+  }catch(e){ $('#obErr').textContent = e.message || 'Något gick fel'; }
+  btn.disabled=false; btn.textContent='Kör! 🌏';
+};
+
+async function startApp(fresh){
+  $('#app').classList.remove('hidden');
+  $('#fab').classList.toggle('hidden', !isEmilia());
+  await loadAll();
+  if(fresh){ confetti(); toast(isEmilia() ? 'Välkommen Emilia! Äventyret börjar nu 🦘' : `Välkommen ${S.me.name}! 💛`); }
+}
+
+/* ---------- Data ---------- */
+async function loadAll(){
+  const [m,p,l,c,mem] = await Promise.all([
+    sb.from('missions').select('*').order('sort').order('id'),
+    sb.from('posts').select('*').order('created_at',{ascending:false}),
+    sb.from('likes').select('*'),
+    sb.from('comments').select('*').order('created_at'),
+    sb.from('members').select('user_id,name,role')
+  ]);
+  S.missions=m.data||[]; S.posts=p.data||[]; S.likes=l.data||[]; S.comments=c.data||[];
+  S.members={}; (mem.data||[]).forEach(x=>S.members[x.user_id]=x);
+  const need = S.posts.map(x=>x.image_path).filter(x=>x && !S.urls[x]);
+  if(need.length){
+    const { data } = await sb.storage.from('photos').createSignedUrls(need, 60*60*24);
+    (data||[]).forEach(d=>{ if(d.signedUrl) S.urls[d.path]=d.signedUrl; });
+  }
+  render();
+}
+document.addEventListener('visibilitychange', ()=>{ if(!document.hidden && S.me) loadAll(); });
+
+/* ---------- Navigering ---------- */
+document.querySelectorAll('nav button[data-v]').forEach(b=>b.onclick=()=>{
+  S.view=b.dataset.v; document.querySelectorAll('nav button[data-v]').forEach(x=>x.classList.toggle('on',x===b));
+  ['Missions','Feed','Me'].forEach(v=>$('#v'+v).classList.toggle('hidden', v!==S.view));
+  window.scrollTo({top:0}); render();
+});
+$('#fab').onclick = ()=>openUpload(null);
+
+function render(){
+  const done = new Set(S.posts.filter(p=>p.mission_id).map(p=>p.mission_id));
+  const total = S.missions.length, n = S.missions.filter(m=>done.has(m.id)).length;
+  const pct = total ? Math.round(n/total*100) : 0;
+  $('#hBar').style.width = pct+'%';
+  $('#hProg').classList.toggle('hidden', S.view==='Me');
+  if(S.view==='Missions'){ $('#hTitle').textContent='Uppdrag 🗺️'; $('#hSub').textContent=`${n} av ${total} klara · ${pct}%`; renderMissions(done); }
+  if(S.view==='Feed'){ $('#hTitle').textContent='Flöde 💌'; $('#hSub').textContent=`${S.posts.length} hälsningar från ${emiliaName()}`; renderFeed(); }
+  if(S.view==='Me'){ $('#hTitle').textContent='Jag 👤'; $('#hSub').textContent=S.me.name; renderMe(n,total); }
+}
+
+/* ---------- Uppdrag ---------- */
+function thumbFor(mid){ const p=S.posts.find(p=>p.mission_id===mid && p.image_path && S.urls[p.image_path]); return p ? S.urls[p.image_path] : null; }
+
+function renderMissions(done){
+  const cats = ['Alla','Kvar','Klara', ...new Set(S.missions.map(m=>m.category))];
+  let list = S.missions;
+  if(S.cat==='Kvar') list=list.filter(m=>!done.has(m.id));
+  else if(S.cat==='Klara') list=list.filter(m=>done.has(m.id));
+  else if(S.cat!=='Alla') list=list.filter(m=>m.category===S.cat);
+  $('#vMissions').innerHTML = `
+    <div class="chips">${cats.map(c=>`<button class="chip ${c===S.cat?'on':''}" data-c="${esc(c)}">${esc(c)}</button>`).join('')}</div>
+    ${list.map(m=>{ const d=done.has(m.id), th=d&&thumbFor(m.id);
+      return `<button class="mission ${d?'done':''}" data-id="${m.id}">
+        <div class="em">${th?`<img src="${th}" alt="">`:esc(m.emoji||'⭐')}</div>
+        <div><div class="t">${esc(m.title)}</div><div class="c">${esc(m.category)}</div></div>
+        <div class="chk">${d?'✓':''}</div></button>`; }).join('') || '<div class="empty"><div class="big">🏝️</div>Inga uppdrag här än.</div>'}
+    <button class="addbtn" id="addMission">＋ Lägg till ett uppdrag</button>`;
+  $('#vMissions').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{ S.cat=b.dataset.c; render(); });
+  $('#vMissions').querySelectorAll('.mission').forEach(b=>b.onclick=()=>openMission(+b.dataset.id));
+  $('#addMission').onclick=openAddMission;
+}
+
+function openMission(id){
+  const m=S.missions.find(x=>x.id===id); const posts=S.posts.filter(p=>p.mission_id===id);
+  openSheet(`
+    <div class="bigem">${esc(m.emoji||'⭐')}</div>
+    <h2 style="text-align:center">${esc(m.title)}</h2>
+    <p class="d" style="text-align:center">${esc(m.description||'')}<br><small>${esc(m.category)}${m.created_by?` · tillagt av ${esc(nameOf(m.created_by))}`:''}</small></p>
+    ${posts.length ? `<b>✅ Klarat!</b><div class="thumbs">${posts.filter(p=>S.urls[p.image_path]).map(p=>`<img src="${S.urls[p.image_path]}" data-pid="${p.id}">`).join('')}</div>` : ''}
+    ${isEmilia() ? `<button class="btn" id="doIt">${posts.length?'Ladda upp en till bild 📸':'Jag har klarat det! 📸'}</button>` : (posts.length?'':'<p class="d" style="text-align:center">Inte gjort än… 👀</p>')}
+    ${m.created_by===S.uid ? `<button class="btn ghost" id="delM">Ta bort uppdraget</button>`:''}
+  `);
+  $('#doIt') && ($('#doIt').onclick=()=>openUpload(id));
+  $('#delM') && ($('#delM').onclick=async()=>{ if(!confirm('Ta bort uppdraget?')) return; await sb.from('missions').delete().eq('id',id); closeSheet(); loadAll(); });
+  $('#sheetBody').querySelectorAll('.thumbs img').forEach(i=>i.onclick=()=>{ closeSheet(); goFeed(+i.dataset.pid); });
+}
+
+function goFeed(pid){
+  document.querySelector('nav button[data-v="Feed"]').click();
+  setTimeout(()=>document.getElementById('p'+pid)?.scrollIntoView({behavior:'smooth',block:'start'}),80);
+}
+
+function openAddMission(){
+  const cats=[...new Set(S.missions.map(m=>m.category))];
+  openSheet(`
+    <h2>Nytt uppdrag ✨</h2>
+    <p class="d">Ge ${esc(emiliaName())} ett nytt äventyr att klara!</p>
+    <label class="l">Uppdrag</label><input id="amT" class="field" maxlength="80" placeholder="T.ex. Se en kängurubox">
+    <label class="l">Beskrivning (valfritt)</label><textarea id="amD" class="field" maxlength="300"></textarea>
+    <label class="l">Kategori</label><select id="amC" class="field">${cats.map(c=>`<option>${esc(c)}</option>`).join('')}</select>
+    <label class="l">Emoji</label><input id="amE" class="field" maxlength="4" value="⭐">
+    <button class="btn" id="amGo">Lägg till</button><div class="err" id="amErr"></div>`);
+  $('#amGo').onclick=async()=>{
+    const title=$('#amT').value.trim(); if(!title){ $('#amErr').textContent='Skriv ett uppdrag'; return; }
+    const { error } = await sb.from('missions').insert({ title, description:$('#amD').value.trim()||null, category:$('#amC').value, emoji:$('#amE').value.trim()||'⭐', sort:500, created_by:S.uid });
+    if(error){ $('#amErr').textContent=error.message; return; }
+    closeSheet(); toast('Uppdrag tillagt! 🎯'); loadAll();
+  };
+}
+
+/* ---------- Uppladdning ---------- */
+let pickedBlob=null;
+async function compress(file){
+  const url=URL.createObjectURL(file);
+  try{
+    const img=await new Promise((res,rej)=>{ const i=new Image(); i.onload=()=>res(i); i.onerror=rej; i.src=url; });
+    const max=1600, r=Math.min(1, max/Math.max(img.naturalWidth,img.naturalHeight));
+    const c=document.createElement('canvas'); c.width=Math.round(img.naturalWidth*r); c.height=Math.round(img.naturalHeight*r);
+    c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+    return await new Promise(res=>c.toBlob(res,'image/jpeg',0.82));
+  } finally { URL.revokeObjectURL(url); }
+}
+
+function openUpload(missionId){
+  pickedBlob=null;
+  const done=new Set(S.posts.filter(p=>p.mission_id).map(p=>p.mission_id));
+  const opts=[...S.missions].sort((a,b)=>(done.has(a.id)-done.has(b.id))||a.sort-b.sort);
+  openSheet(`
+    <h2>Skicka hem en bild 📸</h2>
+    <p class="d">Ett klarat uppdrag eller bara en hälsning.</p>
+    <button class="pickimg" id="pick">Tryck för att ta eller välja en bild</button>
+    <label class="l">Hör till uppdrag</label>
+    <select id="upM" class="field"><option value="">💌 Ingen – bara en hälsning</option>
+      ${opts.map(m=>`<option value="${m.id}" ${m.id===missionId?'selected':''}>${done.has(m.id)?'✅ ':''}${esc(m.emoji)} ${esc(m.title)}</option>`).join('')}</select>
+    <label class="l">Text</label><textarea id="upC" class="field" maxlength="1000" placeholder="Berätta!"></textarea>
+    <button class="btn" id="upGo">Skicka hem 🚀</button><div class="err" id="upErr"></div>`);
+  $('#pick').onclick=()=>$('#fileInput').click();
+  $('#upGo').onclick=doUpload;
+}
+$('#fileInput').onchange=async e=>{
+  const f=e.target.files[0]; e.target.value=''; if(!f) return;
+  $('#pick').innerHTML='<span class="spin" style="border-color:#e6cbb6;border-top-color:var(--accent)"></span>';
+  try{ pickedBlob=await compress(f); $('#pick').innerHTML=`<img src="${URL.createObjectURL(pickedBlob)}">`; }
+  catch{ $('#pick').textContent='Kunde inte läsa bilden – testa en annan'; }
+};
+async function doUpload(){
+  const btn=$('#upGo'), caption=$('#upC').value.trim(), mid=$('#upM').value?+$('#upM').value:null;
+  if(!pickedBlob && !caption){ $('#upErr').textContent='Lägg till en bild eller en text'; return; }
+  btn.disabled=true; btn.innerHTML='<span class="spin"></span> Skickar till Sverige…';
+  try{
+    let path=null;
+    if(pickedBlob){
+      path=`${S.uid}/${crypto.randomUUID()}.jpg`;
+      const { error } = await sb.storage.from('photos').upload(path, pickedBlob, { contentType:'image/jpeg' });
+      if(error) throw error;
+    }
+    const { error } = await sb.from('posts').insert({ mission_id:mid, caption:caption||null, image_path:path });
+    if(error) throw error;
+    closeSheet(); confetti(); toast(mid?'Uppdrag klarat! 🎉':'Hälsningen är skickad! 💌');
+    await loadAll(); goFeed(S.posts[0]?.id);
+  }catch(e){ $('#upErr').textContent=e.message||'Något gick fel'; btn.disabled=false; btn.textContent='Skicka hem 🚀'; }
+}
+
+/* ---------- Flöde ---------- */
+function renderFeed(){
+  if(!S.posts.length){ $('#vFeed').innerHTML=`<div class="empty"><div class="big">🌏</div>Inga hälsningar än.<br>${isEmilia()?'Tryck på 📸 för att skicka den första!':`Snart kommer första bilden från ${esc(emiliaName())}!`}</div>`; return; }
+  $('#vFeed').innerHTML = S.posts.map(p=>{
+    const m=S.missions.find(x=>x.id===p.mission_id);
+    const likes=S.likes.filter(l=>l.post_id===p.id), mine=likes.some(l=>l.user_id===S.uid);
+    const cms=S.comments.filter(c=>c.post_id===p.id);
+    const likers=likes.map(l=>nameOf(l.user_id));
+    return `<article class="post" id="p${p.id}">
+      <div class="ph"><div class="avatar">${esc(initials(nameOf(p.user_id)))}</div>
+        <div><div class="who">${esc(nameOf(p.user_id))}</div><div class="when">${ago(p.created_at)}</div></div>
+        ${m?`<div class="tag">${esc(m.emoji)} ${esc(m.title)}</div>`:''}</div>
+      ${p.image_path && S.urls[p.image_path] ? `<img class="main" loading="lazy" src="${S.urls[p.image_path]}" alt="">`:''}
+      ${p.caption?`<div class="cap">${esc(p.caption)}</div>`:''}
+      <div class="acts">
+        <button class="${mine?'liked':''}" data-like="${p.id}"><span class="heart">${mine?'❤️':'🤍'}</span>${likes.length||''}</button>
+        <button data-cm="${p.id}"><span class="heart">💬</span>${cms.length||''}</button>
+        ${p.user_id===S.uid?`<button class="del" data-del="${p.id}">Ta bort</button>`:''}
+      </div>
+      ${likers.length?`<div class="comments" style="font-size:13px;color:var(--muted)">❤️ ${esc(likers.join(', '))}</div>`:''}
+      <div class="comments">
+        ${cms.map(c=>`<div class="cm"><b>${esc(nameOf(c.user_id))}</b>${esc(c.body)}</div>`).join('')}
+        <form class="cform" data-f="${p.id}"><input placeholder="Skriv en kommentar…" maxlength="500"><button>Skicka</button></form>
+      </div></article>`;
+  }).join('');
+  const f=$('#vFeed');
+  f.querySelectorAll('[data-like]').forEach(b=>b.onclick=()=>toggleLike(+b.dataset.like));
+  f.querySelectorAll('[data-cm]').forEach(b=>b.onclick=()=>document.querySelector(`form[data-f="${b.dataset.cm}"] input`).focus());
+  f.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>delPost(+b.dataset.del));
+  f.querySelectorAll('form.cform').forEach(fm=>fm.onsubmit=async e=>{
+    e.preventDefault(); const inp=fm.querySelector('input'), body=inp.value.trim(); if(!body) return;
+    inp.value=''; const { error } = await sb.from('comments').insert({ post_id:+fm.dataset.f, body });
+    if(error) toast(error.message); else loadAll();
+  });
+}
+async function toggleLike(pid){
+  const mine=S.likes.find(l=>l.post_id===pid && l.user_id===S.uid);
+  if(mine){ S.likes=S.likes.filter(l=>l!==mine); render(); await sb.from('likes').delete().match({post_id:pid,user_id:S.uid}); }
+  else { S.likes.push({post_id:pid,user_id:S.uid}); render(); await sb.from('likes').insert({post_id:pid}); }
+}
+async function delPost(pid){
+  if(!confirm('Ta bort inlägget?')) return;
+  const p=S.posts.find(x=>x.id===pid);
+  await sb.from('posts').delete().eq('id',pid);
+  if(p?.image_path) await sb.storage.from('photos').remove([p.image_path]);
+  loadAll();
+}
+
+/* ---------- Jag ---------- */
+function renderMe(n,total){
+  const myLikes=S.likes.filter(l=>l.user_id===S.uid).length, myCm=S.comments.filter(c=>c.user_id===S.uid).length;
+  const ios=/iphone|ipad/i.test(navigator.userAgent), standalone=window.navigator.standalone||matchMedia('(display-mode: standalone)').matches;
+  $('#vMe').innerHTML=`
+    <div class="card"><div class="stat">
+      <div><b>${n}</b><span>KLARA</span></div><div><b>${total-n}</b><span>KVAR</span></div>
+      <div><b>${isEmilia()?S.posts.filter(p=>p.user_id===S.uid).length:myLikes}</b><span>${isEmilia()?'BILDER':'HJÄRTAN'}</span></div>
+    </div></div>
+    ${!standalone?`<div class="card"><h3>📲 Lägg appen på hemskärmen</h3>${ios?
+      `<ol><li>Tryck på <b>Dela-knappen</b> (fyrkant med pil upp)</li><li>Välj <b>Lägg till på hemskärmen</b></li><li>Tryck <b>Lägg till</b></li></ol>`:
+      `<p>Öppna webbläsarens meny (⋮) och välj <b>Lägg till på startskärmen</b> eller <b>Installera app</b>.</p>`}
+      <p><small>Obs: på hemskärmen behöver du skriva in koden en gång till.</small></p></div>`:''}
+    <div class="card"><h3>Ditt namn</h3>
+      <input id="meName" class="field" value="${esc(S.me.name)}" maxlength="40"><button class="btn ghost" id="meSave">Spara namn</button></div>
+    <div class="card"><h3>Vilka är med?</h3><p>${Object.values(S.members).map(m=>`${m.role==='emilia'?'🦘':'🇸🇪'} ${esc(m.name)}`).join('<br>')}</p></div>
+    <button class="btn ghost" id="meOut">Logga ut</button>`;
+  $('#meSave').onclick=async()=>{ const name=$('#meName').value.trim(); if(!name) return;
+    const { error } = await sb.from('members').update({ name }).eq('user_id',S.uid); if(error) return toast(error.message);
+    S.me.name=name; toast('Sparat!'); loadAll(); };
+  $('#meOut').onclick=async()=>{ if(!confirm('Logga ut? Du behöver koden för att komma in igen.')) return; await sb.auth.signOut(); location.reload(); };
+}
+
+boot();
+</script>
+</body>
+</html>
