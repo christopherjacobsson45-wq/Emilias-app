@@ -297,11 +297,9 @@ function renderMissions(done){
       return `<button class="mission ${d?'done':''}" data-id="${m.id}">
         <div class="em">${th?`<img src="${th}" alt="">`:esc(m.emoji||'⭐')}</div>
         <div><div class="t">${esc(m.title)}</div><div class="c">${esc(m.category)}</div></div>
-        <div class="chk">${d?'✓':''}</div></button>`; }).join('') || '<div class="empty"><div class="big">🏝️</div>Inga uppdrag här än.</div>'}
-    <button class="addbtn" id="addMission">＋ Lägg till ett uppdrag</button>`;
+        <div class="chk">${d?'✓':''}</div></button>`; }).join('') || '<div class="empty"><div class="big">🏝️</div>Inga uppdrag här än.</div>'}`;
   $('#vMissions').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{ S.cat=b.dataset.c; render(); });
   $('#vMissions').querySelectorAll('.mission').forEach(b=>b.onclick=()=>openMission(+b.dataset.id));
-  $('#addMission').onclick=openAddMission;
 }
 
 function openMission(id){
@@ -309,37 +307,17 @@ function openMission(id){
   openSheet(`
     <div class="bigem">${esc(m.emoji||'⭐')}</div>
     <h2 style="text-align:center">${esc(m.title)}</h2>
-    <p class="d" style="text-align:center">${esc(m.description||'')}<br><small>${esc(m.category)}${m.created_by?` · tillagt av ${esc(nameOf(m.created_by))}`:''}</small></p>
+    <p class="d" style="text-align:center">${esc(m.description||'')}<br><small>${esc(m.category)}</small></p>
     ${posts.length ? `<b>✅ Klarat!</b><div class="thumbs">${posts.filter(p=>S.urls[p.image_path]).map(p=>`<img src="${S.urls[p.image_path]}" data-pid="${p.id}">`).join('')}</div>` : ''}
     ${isEmilia() ? `<button class="btn" id="doIt">${posts.length?'Ladda upp en till bild 📸':'Jag har klarat det! 📸'}</button>` : (posts.length?'':'<p class="d" style="text-align:center">Inte gjort än… 👀</p>')}
-    ${m.created_by===S.uid ? `<button class="btn ghost" id="delM">Ta bort uppdraget</button>`:''}
   `);
   $('#doIt') && ($('#doIt').onclick=()=>openUpload(id));
-  $('#delM') && ($('#delM').onclick=async()=>{ if(!confirm('Ta bort uppdraget?')) return; await sb.from('missions').delete().eq('id',id); closeSheet(); loadAll(); });
   $('#sheetBody').querySelectorAll('.thumbs img').forEach(i=>i.onclick=()=>{ closeSheet(); goFeed(+i.dataset.pid); });
 }
 
 function goFeed(pid){
   document.querySelector('nav button[data-v="Feed"]').click();
   setTimeout(()=>document.getElementById('p'+pid)?.scrollIntoView({behavior:'smooth',block:'start'}),80);
-}
-
-function openAddMission(){
-  const cats=[...new Set(S.missions.map(m=>m.category))];
-  openSheet(`
-    <h2>Nytt uppdrag ✨</h2>
-    <p class="d">Ge ${esc(emiliaName())} ett nytt äventyr att klara!</p>
-    <label class="l">Uppdrag</label><input id="amT" class="field" maxlength="80" placeholder="T.ex. Se en kängurubox">
-    <label class="l">Beskrivning (valfritt)</label><textarea id="amD" class="field" maxlength="300"></textarea>
-    <label class="l">Kategori</label><select id="amC" class="field">${cats.map(c=>`<option>${esc(c)}</option>`).join('')}</select>
-    <label class="l">Emoji</label><input id="amE" class="field" maxlength="4" value="⭐">
-    <button class="btn" id="amGo">Lägg till</button><div class="err" id="amErr"></div>`);
-  $('#amGo').onclick=async()=>{
-    const title=$('#amT').value.trim(); if(!title){ $('#amErr').textContent='Skriv ett uppdrag'; return; }
-    const { error } = await sb.from('missions').insert({ title, description:$('#amD').value.trim()||null, category:$('#amC').value, emoji:$('#amE').value.trim()||'⭐', sort:500, created_by:S.uid });
-    if(error){ $('#amErr').textContent=error.message; return; }
-    closeSheet(); toast('Uppdrag tillagt! 🎯'); loadAll();
-  };
 }
 
 /* ---------- Uppladdning ---------- */
