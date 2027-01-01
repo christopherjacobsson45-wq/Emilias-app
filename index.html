@@ -143,6 +143,8 @@ nav .fab svg{stroke:#3b2a0c;width:26px;height:26px}
 .hero h2{font-family:var(--serif);font-weight:400;font-size:36px;line-height:1.05;margin:4px 0 0;text-shadow:0 2px 18px rgba(0,0,0,.6)}
 .sheet h2.plain{font-family:var(--serif);font-weight:400;font-size:34px;margin:6px 0 4px}
 .sheet p.d{color:var(--muted);line-height:1.55;margin:10px 0 0;font-size:15px}
+.proof{display:flex;gap:10px;align-items:flex-start;margin-top:16px;padding:12px 14px;border-radius:14px;background:rgba(243,226,184,.08);border:1px solid rgba(243,226,184,.25);font-size:13.5px;line-height:1.45;color:var(--muted)}
+.proof svg{flex:0 0 auto;width:20px;height:20px;stroke:#f3e2b8;margin-top:1px}
 .badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#3b2a0c;background:var(--gold);padding:6px 12px;border-radius:99px;margin-top:16px}
 label.l{display:block;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--faint);margin:18px 0 8px}
 .field{width:100%;padding:14px 15px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.07);outline:none;font-size:16px;color:var(--ink)}
@@ -162,6 +164,21 @@ textarea.field{min-height:96px;resize:vertical}
 #onboard h1 em{color:#f3e2b8}
 #onboard p.lead{color:var(--muted);line-height:1.55;margin:0 0 22px;font-size:16px}
 #onboard .err{text-align:center;font-weight:700}
+
+/* ---------- Gästbok ---------- */
+.compose{padding:16px;margin-bottom:18px}
+.compose textarea{min-height:80px}
+.crow{display:flex;gap:10px;align-items:center;margin-top:12px}
+.crow .btn{margin-top:0;flex:1;padding:14px}
+.imgbtn{flex:0 0 auto;width:52px;height:52px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.07);display:grid;place-items:center;overflow:hidden}
+.imgbtn img{width:100%;height:100%;object-fit:cover}
+.imgbtn svg{width:24px;height:24px}
+.replies{padding:2px 16px 14px;border-top:1px solid var(--line);margin-top:4px}
+.reply{font-size:14px;margin:10px 0;line-height:1.45}
+.reply b{margin-right:6px}
+.reply.em b{color:#f3e2b8}
+nav .dot{position:absolute;top:2px;right:10px;width:9px;height:9px;border-radius:50%;background:#ff5a7a;box-shadow:0 0 0 2px rgba(14,17,22,.9)}
+nav button{position:relative}
 
 /* ---------- Jag ---------- */
 .card{padding:20px;margin-bottom:14px}
@@ -218,6 +235,7 @@ svg.i{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke
   <main>
     <div id="vMissions"></div>
     <div id="vFeed" class="hidden"></div>
+    <div id="vGuest" class="hidden"></div>
     <div id="vMe" class="hidden"></div>
   </main>
 </section>
@@ -227,6 +245,7 @@ svg.i{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke
   <button data-v="Missions" class="on"><svg class="i" viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>Uppdrag</button>
   <button data-v="Feed"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m3 15 5-5 4 4 3-3 6 6"/><circle cx="16" cy="9" r="1.5"/></svg>Flöde</button>
   <button id="fab" class="fab hidden" aria-label="Ladda upp"><svg class="i" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
+  <button data-v="Guest"><svg class="i" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M9 8h6M9 12h4"/></svg>Gästbok<span class="dot hidden" id="gbDot"></span></button>
   <button data-v="Me"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Jag</button>
 </nav>
 
@@ -249,7 +268,8 @@ const BG = {
   start:   U('1662673053425-924b45c185d0'),   // Perth skyline i solnedgång
   missions:U('1742972091491-3d627bfdce62'),   // turkost vatten, Rottnest
   feed:    U('1543852942-5074cb5a8bbf'),      // Perth på natten
-  me:      'images/busselton-jetty.jpg'
+  me:      'images/busselton-jetty.jpg',
+  guest:   U('1783978575766-a0ec10672ff0')       // svenska flaggan – hälsningar hemifrån
 };
 const FALLBACK = { 'images/busselton-jetty.jpg':U('1683496422145-59a41ac8285e'), 'images/kanguru.jpg':U('1741015363577-7e625f060fea'),
   'images/optus-stadium.jpg':U('1662673053425-924b45c185d0'), 'images/elizabeth-quay.jpg':U('1596826063323-9a60b8d11e72'), 'images/swan-river.jpg':U('1662673053425-924b45c185d0') };
@@ -273,7 +293,7 @@ async function setBg(s){
 /* ---------- Hjälp ---------- */
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const S = { uid:null, me:null, missions:[], posts:[], likes:[], comments:[], members:{}, urls:{}, cat:'Alla', view:'Missions' };
+const S = { uid:null, me:null, missions:[], posts:[], likes:[], comments:[], members:{}, urls:{}, cat:'Alla', view:'Missions', gb:[], gbr:[], gbl:[] };
 const ICON = {
   check:'<svg class="i" viewBox="0 0 24 24" width="15" height="15" style="stroke-width:2.6"><path d="m5 12 5 5 9-10"/></svg>',
   heart:'<svg class="i" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9.2-9A5 5 0 0 1 12 6a5 5 0 0 1 9.2 5C19 15.6 12 20 12 20z"/></svg>',
@@ -329,24 +349,31 @@ $('#obGo').onclick = async () => {
 
 async function startApp(fresh){
   document.body.classList.remove('start');
+  if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
   $('#app').classList.remove('hidden'); $('#nav').classList.remove('hidden');
   $('#fab').classList.toggle('hidden', !isEmilia());
   await loadAll();
+  const h=location.hash.slice(1); const tab={guest:'Guest',feed:'Feed',me:'Me'}[h];
+  if(tab){ document.querySelector(`nav button[data-v="${tab}"]`)?.click(); history.replaceState(null,'',location.pathname); }
   if(fresh){ celebrate(); toast(isEmilia() ? 'Välkommen Emilia – äventyret börjar nu' : `Välkommen ${S.me.name}`); }
 }
 
 /* ---------- Data ---------- */
 async function loadAll(){
-  const [m,p,l,c,mem] = await Promise.all([
+  const [m,p,l,c,mem,gb,gbr,gbl] = await Promise.all([
     sb.from('missions').select('*').order('sort').order('id'),
     sb.from('posts').select('*').order('created_at',{ascending:false}),
     sb.from('likes').select('*'),
     sb.from('comments').select('*').order('created_at'),
-    sb.from('members').select('user_id,name,role')
+    sb.from('members').select('user_id,name,role'),
+    sb.from('guestbook').select('*').order('created_at',{ascending:false}),
+    sb.from('guestbook_replies').select('*').order('created_at'),
+    sb.from('guestbook_likes').select('*')
   ]);
+  S.gb=gb.data||[]; S.gbr=gbr.data||[]; S.gbl=gbl.data||[];
   S.missions=m.data||[]; S.posts=p.data||[]; S.likes=l.data||[]; S.comments=c.data||[];
   S.members={}; (mem.data||[]).forEach(x=>S.members[x.user_id]=x);
-  const need = S.posts.map(x=>x.image_path).filter(x=>x && !S.urls[x]);
+  const need = [...S.posts, ...S.gb].map(x=>x.image_path).filter(x=>x && !S.urls[x]);
   if(need.length){
     const { data } = await sb.storage.from('photos').createSignedUrls(need, 60*60*24);
     (data||[]).forEach(d=>{ if(d.signedUrl) S.urls[d.path]=d.signedUrl; });
@@ -358,7 +385,8 @@ document.addEventListener('visibilitychange', ()=>{ if(!document.hidden && S.me)
 /* ---------- Navigering ---------- */
 document.querySelectorAll('nav button[data-v]').forEach(b=>b.onclick=()=>{
   S.view=b.dataset.v; document.querySelectorAll('nav button[data-v]').forEach(x=>x.classList.toggle('on',x===b));
-  ['Missions','Feed','Me'].forEach(v=>$('#v'+v).classList.toggle('hidden', v!==S.view));
+  if(S.view==='Guest') markGbSeen();
+  ['Missions','Feed','Guest','Me'].forEach(v=>$('#v'+v).classList.toggle('hidden', v!==S.view));
   window.scrollTo({top:0}); render();
 });
 $('#fab').onclick = ()=>openUpload(null);
@@ -370,12 +398,18 @@ function render(){
   $('#hBar').style.width = pct+'%'; $('#hPct').textContent = pct+'%';
   $('#hProg').classList.toggle('hidden', S.view!=='Missions');
   if(S.view==='Missions'){
-    $('#hEye').textContent='Perth bucket list'; $('#hTitle').innerHTML='Uppdrag'; $('#hSub').textContent=`${n} av ${total} klara`;
+    $('#hEye').textContent='Emilias bucket list i Australien'; $('#hTitle').innerHTML='Uppdrag'; $('#hSub').textContent=`${n} av ${total} klara`;
     setBg(S.cat==='Alla' ? BG.missions : (CAT_BG[S.cat] || BG.missions)); renderMissions(done);
   }
   if(S.view==='Feed'){
     $('#hEye').textContent='Hälsningar hem'; $('#hTitle').innerHTML='Flöde'; $('#hSub').textContent=`${S.posts.length} ${S.posts.length===1?'inlägg':'inlägg'} från ${emiliaName()}`;
     setBg(BG.feed); renderFeed();
+  }
+  updateGbDot();
+  if(S.view==='Guest'){
+    $('#hEye').textContent='Hälsningar från Sverige'; $('#hTitle').innerHTML='Gästbok';
+    $('#hSub').textContent=isEmilia()?'Här skriver vi hemma till dig':`Skriv något till ${emiliaName()}`;
+    setBg(BG.guest); renderGuest();
   }
   if(S.view==='Me'){
     $('#hEye').textContent=isEmilia()?'Resenär':'Familj & vänner'; $('#hTitle').innerHTML=esc(S.me.name); $('#hSub').textContent='';
@@ -416,6 +450,7 @@ async function openMission(id){
     <div class="hero" style="background-image:url('${hero}')"><div class="ht"><div class="eyebrow">${esc(m.category)}</div><h2>${esc(m.title)}</h2></div></div>
     <div class="inner">
       ${m.description?`<p class="d">${esc(m.description)}</p>`:''}
+      ${posts.length?'':`<div class="proof">${ICON.cam}<span><b style="color:var(--ink)">Bildbevis krävs.</b> Uppdraget räknas som klart först när det finns en bild på det.</span></div>`}
       ${posts.length ? `<div class="badge">${ICON.check} Klarat</div><div class="thumbs">${posts.filter(p=>S.urls[p.image_path]).map(p=>`<img src="${S.urls[p.image_path]}" data-pid="${p.id}">`).join('')}</div>` : (isEmilia()?'':'<p class="d">Inte gjort än.</p>')}
       ${isEmilia() ? `<button class="btn gold" id="doIt">${posts.length?'Ladda upp en till bild':'Jag har klarat det'}</button>` : ''}
     </div>`);
@@ -429,7 +464,7 @@ function goFeed(pid){
 }
 
 /* ---------- Uppladdning ---------- */
-let pickedBlob=null;
+let pickedBlob=null, pickTarget='post';
 async function compress(file){
   const u=URL.createObjectURL(file);
   try{
@@ -456,11 +491,14 @@ function openUpload(missionId){
       ${opts.map(m=>`<option value="${m.id}" ${m.id===missionId?'selected':''}>${done.has(m.id)?'✓ ':''}${esc(m.title)}</option>`).join('')}</select>
     <label class="l">Text</label><textarea id="upC" class="field" maxlength="1000" placeholder="Berätta!"></textarea>
     <button class="btn gold" id="upGo">Skicka hem</button><div class="err" id="upErr"></div></div>`);
-  $('#pick').onclick=()=>$('#fileInput').click();
+  $('#pick').onclick=()=>{ pickTarget='post'; $('#fileInput').click(); };
   $('#upGo').onclick=doUpload;
 }
 $('#fileInput').onchange=async e=>{
   const f=e.target.files[0]; e.target.value=''; if(!f) return;
+  if(pickTarget==='gb'){ $('#gbPick').innerHTML='<span class="spin light"></span>';
+    try{ gbBlob=await compress(f); $('#gbPick').innerHTML=`<img src="${URL.createObjectURL(gbBlob)}">`; }catch{ $('#gbPick').innerHTML=ICON.cam; toast('Kunde inte läsa bilden'); }
+    return; }
   $('#pick').innerHTML='<span class="spin light"></span>';
   try{ pickedBlob=await compress(f); $('#pick').innerHTML=`<img src="${URL.createObjectURL(pickedBlob)}">`; }
   catch{ $('#pick').textContent='Kunde inte läsa bilden – testa en annan'; }
@@ -468,6 +506,7 @@ $('#fileInput').onchange=async e=>{
 async function doUpload(){
   const btn=$('#upGo'), caption=$('#upC').value.trim(), mid=$('#upM').value?+$('#upM').value:null;
   if(!pickedBlob && !caption){ $('#upErr').textContent='Lägg till en bild eller en text'; return; }
+  if(mid && !pickedBlob){ $('#upErr').textContent='Bildbevis krävs för att uppdraget ska räknas – lägg till en bild'; return; }
   btn.disabled=true; btn.innerHTML='<span class="spin"></span>&nbsp; Skickar till Sverige…';
   try{
     let path=null;
@@ -531,6 +570,120 @@ async function delPost(pid){
   loadAll();
 }
 
+/* ---------- Gästbok ---------- */
+let gbBlob=null;
+function unreadGb(){ const t=new Date(S.me?.last_seen_guestbook||0).getTime();
+  return S.gb.filter(e=>e.user_id!==S.uid && new Date(e.created_at).getTime()>t).length
+       + S.gbr.filter(r=>r.user_id!==S.uid && new Date(r.created_at).getTime()>t && S.gb.find(e=>e.id===r.entry_id)?.user_id===S.uid).length; }
+function updateGbDot(){ $('#gbDot').classList.toggle('hidden', S.view==='Guest' || !unreadGb()); }
+async function markGbSeen(){ const now=new Date().toISOString(); S.me.last_seen_guestbook=now; updateGbDot();
+  await sb.from('members').update({ last_seen_guestbook: now }).eq('user_id', S.uid); }
+
+function renderGuest(){
+  const compose = isEmilia() ? '' : `<div class="compose glass fade">
+      <textarea id="gbText" class="field" maxlength="2000" placeholder="Skriv en hälsning till ${esc(emiliaName())}…"></textarea>
+      <div class="crow"><button class="imgbtn" id="gbPick" aria-label="Lägg till bild">${ICON.cam}</button>
+      <button class="btn gold" id="gbSend">Skicka hälsning</button></div><div class="err" id="gbErr"></div></div>`;
+  const list = S.gb.length ? S.gb.map(e=>{
+    const likes=S.gbl.filter(l=>l.entry_id===e.id), mine=likes.some(l=>l.user_id===S.uid);
+    const reps=S.gbr.filter(r=>r.entry_id===e.id);
+    return `<article class="post glass fade" id="g${e.id}">
+      <div class="ph"><div class="avatar">${esc(initials(nameOf(e.user_id)))}</div>
+        <div><div class="who">${esc(nameOf(e.user_id))}</div><div class="when">${ago(e.created_at)}</div></div></div>
+      ${e.image_path && S.urls[e.image_path] ? `<img class="main" loading="lazy" src="${S.urls[e.image_path]}" alt="">`:''}
+      ${e.body?`<div class="cap">${esc(e.body)}</div>`:''}
+      <div class="acts">
+        <button class="${mine?'liked':''}" data-gl="${e.id}">${ICON.heart}${likes.length||''}</button>
+        <button data-gr="${e.id}">${ICON.chat}${reps.length||''}</button>
+        ${e.user_id===S.uid?`<button class="del" data-gd="${e.id}">Ta bort</button>`:''}
+      </div>
+      ${likes.length?`<div class="likers">Gillas av ${esc(likes.map(l=>nameOf(l.user_id)).join(', '))}</div>`:''}
+      <div class="replies">
+        ${reps.map(r=>`<div class="reply ${S.members[r.user_id]?.role==='emilia'?'em':''}"><b>${esc(nameOf(r.user_id))}</b>${esc(r.body)}</div>`).join('')}
+        <form class="cform" data-gf="${e.id}"><input placeholder="Svara…" maxlength="1000"><button>Svara</button></form>
+      </div></article>`; }).join('')
+    : `<div class="empty glass fade"><h3>Tomt än så länge</h3>${isEmilia()?'Här dyker hälsningarna hemifrån upp.':'Bli först med att skriva något!'}</div>`;
+  const keepText = $('#gbText')?.value || '';
+  $('#vGuest').innerHTML = (isEmilia()?'<div id="gbPush"></div>':'') + compose + list;
+  if(isEmilia()) pushState().then(st=>{ if(st==='on'||!$('#gbPush')) return;
+    $('#gbPush').innerHTML=`<div class="card glass fade"><h3>Vill du få notiser?</h3><p style="margin:0">Gå till <b>Jag</b> och slå på notiser, så ser du direkt när vi skriver.</p></div>`; });
+  if($('#gbText')){ $('#gbText').value = keepText; if(gbBlob) $('#gbPick').innerHTML=`<img src="${URL.createObjectURL(gbBlob)}">`; }
+  const v=$('#vGuest');
+  if(!isEmilia()){
+    $('#gbPick').onclick=()=>{ pickTarget='gb'; $('#fileInput').click(); };
+    $('#gbSend').onclick=sendGb;
+  }
+  v.querySelectorAll('[data-gl]').forEach(b=>b.onclick=()=>toggleGbLike(+b.dataset.gl));
+  v.querySelectorAll('[data-gr]').forEach(b=>b.onclick=()=>v.querySelector(`form[data-gf="${b.dataset.gr}"] input`).focus());
+  v.querySelectorAll('[data-gd]').forEach(b=>b.onclick=()=>delGb(+b.dataset.gd));
+  v.querySelectorAll('form[data-gf]').forEach(fm=>fm.onsubmit=async e=>{
+    e.preventDefault(); const inp=fm.querySelector('input'), body=inp.value.trim(); if(!body) return;
+    inp.value=''; const { error } = await sb.from('guestbook_replies').insert({ entry_id:+fm.dataset.gf, body });
+    if(error) toast(error.message); else { await markGbSeen(); loadAll(); }
+  });
+}
+async function sendGb(){
+  const btn=$('#gbSend'), body=$('#gbText').value.trim();
+  if(!gbBlob && !body){ $('#gbErr').textContent='Skriv något eller lägg till en bild'; return; }
+  btn.disabled=true; btn.innerHTML='<span class="spin"></span>';
+  try{
+    let path=null;
+    if(gbBlob){ path=`gb/${S.uid}/${crypto.randomUUID()}.jpg`;
+      const { error } = await sb.storage.from('photos').upload(path, gbBlob, { contentType:'image/jpeg' }); if(error) throw error; }
+    const { error } = await sb.from('guestbook').insert({ body:body||null, image_path:path }); if(error) throw error;
+    gbBlob=null; $('#gbText').value=''; celebrate(); toast('Hälsningen är skickad'); await markGbSeen(); await loadAll();
+  }catch(e){ $('#gbErr').textContent=e.message||'Något gick fel'; btn.disabled=false; btn.textContent='Skicka hälsning'; }
+}
+async function toggleGbLike(id){
+  const mine=S.gbl.find(l=>l.entry_id===id && l.user_id===S.uid);
+  if(mine){ S.gbl=S.gbl.filter(l=>l!==mine); render(); await sb.from('guestbook_likes').delete().match({entry_id:id,user_id:S.uid}); }
+  else { S.gbl.push({entry_id:id,user_id:S.uid}); render(); await sb.from('guestbook_likes').insert({entry_id:id}); }
+}
+async function delGb(id){
+  if(!confirm('Ta bort hälsningen?')) return;
+  const e=S.gb.find(x=>x.id===id);
+  await sb.from('guestbook').delete().eq('id',id);
+  if(e?.image_path) await sb.storage.from('photos').remove([e.image_path]);
+  loadAll();
+}
+
+/* ---------- Notiser ---------- */
+const pushSupported = () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+const b64u = s => { const p='='.repeat((4-s.length%4)%4); const b=atob((s+p).replace(/-/g,'+').replace(/_/g,'/')); return Uint8Array.from(b,c=>c.charCodeAt(0)); };
+async function pushState(){
+  if(!pushSupported()) return 'unsupported';
+  if(Notification.permission==='denied') return 'denied';
+  const reg=await navigator.serviceWorker.getRegistration(); const sub=reg && await reg.pushManager.getSubscription();
+  return sub && Notification.permission==='granted' ? 'on' : 'off';
+}
+async function enablePush(){
+  try{
+    const perm=await Notification.requestPermission(); if(perm!=='granted'){ toast('Notiser nekades'); return render(); }
+    await navigator.serviceWorker.register('sw.js'); const reg=await navigator.serviceWorker.ready;
+    const { data:key, error:ke } = await sb.rpc('vapid_public_key'); if(ke) throw ke;
+    const sub=await reg.pushManager.subscribe({ userVisibleOnly:true, applicationServerKey:b64u(key) });
+    const j=sub.toJSON();
+    const { error } = await sb.from('push_subscriptions').upsert({ endpoint:j.endpoint, p256dh:j.keys.p256dh, auth:j.keys.auth });
+    if(error) throw error;
+    toast('Notiser är påslagna'); render();
+  }catch(e){ toast('Kunde inte slå på notiser: '+(e.message||e)); }
+}
+async function disablePush(){
+  const reg=await navigator.serviceWorker.getRegistration(); const sub=reg && await reg.pushManager.getSubscription();
+  if(sub){ await sb.from('push_subscriptions').delete().eq('endpoint', sub.endpoint); await sub.unsubscribe(); }
+  toast('Notiser avstängda'); render();
+}
+async function pushCardHTML(){
+  const st=await pushState(), ios=/iphone|ipad/i.test(navigator.userAgent);
+  const why = isEmilia() ? 'Få en notis när någon skriver i gästboken eller kommenterar dina bilder.' : 'Få en notis när någon svarar på det du skrivit i gästboken.';
+  let body;
+  if(st==='on') body=`<p>Notiser är <b>påslagna</b> på den här telefonen.</p><button class="btn ghost" id="pushOff">Stäng av notiser</button>`;
+  else if(st==='denied') body=`<p>Notiser är blockerade. Slå på dem i telefonens inställningar för den här appen.</p>`;
+  else if(st==='unsupported') body=`<p>${ios?'På iPhone fungerar notiser bara när appen ligger på <b>hemskärmen</b>. Lägg till den där och öppna den därifrån, så kan du slå på notiser här.':'Den här webbläsaren stöder inte notiser.'}</p>`;
+  else body=`<p>${why}</p><button class="btn gold" id="pushOn">Slå på notiser</button>`;
+  return `<div class="card glass fade"><h3>Notiser</h3>${body}</div>`;
+}
+
 /* ---------- Jag ---------- */
 function renderMe(n,total){
   const myLikes=S.likes.filter(l=>l.user_id===S.uid).length;
@@ -544,10 +697,13 @@ function renderMe(n,total){
       `<ol><li>Tryck på <b>Dela-knappen</b> (fyrkant med pil upp)</li><li>Välj <b>Lägg till på hemskärmen</b></li><li>Tryck <b>Lägg till</b></li></ol>`:
       `<p>Öppna webbläsarens meny (⋮) och välj <b>Lägg till på startskärmen</b> eller <b>Installera app</b>.</p>`}
       <p style="margin-bottom:0"><small>På hemskärmen behöver du skriva in koden en gång till.</small></p></div>`:''}
+    <div id="pushCard"></div>
     <div class="card glass fade"><h3>Ditt namn</h3>
       <input id="meName" class="field" value="${esc(S.me.name)}" maxlength="40"><button class="btn" id="meSave">Spara namn</button></div>
     <div class="card glass fade"><h3>Vilka är med</h3><div class="people">${Object.values(S.members).map(m=>`<span><i class="${m.role==='emilia'?'e':''}">${esc(initials(m.name))}</i>${esc(m.name)}</span>`).join('')}</div></div>
     <button class="btn ghost" id="meOut">Logga ut</button>`;
+  pushCardHTML().then(h=>{ const c=$('#pushCard'); if(!c) return; c.innerHTML=h;
+    $('#pushOn') && ($('#pushOn').onclick=enablePush); $('#pushOff') && ($('#pushOff').onclick=disablePush); });
   $('#meSave').onclick=async()=>{ const name=$('#meName').value.trim(); if(!name) return;
     const { error } = await sb.from('members').update({ name }).eq('user_id',S.uid); if(error) return toast(error.message);
     S.me.name=name; toast('Sparat'); loadAll(); };
