@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
 <title>Emilias Australien</title>
-<meta name="theme-color" content="#e0663f">
+<meta name="theme-color" content="#0b0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -12,168 +12,222 @@
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#fff7ef; --card:#ffffff; --ink:#2b1a14; --muted:#8a7468;
-  --accent:#e0663f; --accent2:#f29a4a; --deep:#8c2e1e; --ocean:#1f8a8a;
-  --line:#f0e2d6; --ok:#2e9a5b;
+  --ink:#f5f7fa; --muted:rgba(245,247,250,.68); --faint:rgba(245,247,250,.42);
+  --glass:rgba(18,22,28,.46); --glass2:rgba(255,255,255,.08); --line:rgba(255,255,255,.14);
+  --silver:linear-gradient(180deg,#fbfbfc 0%,#d9dce1 38%,#a9aeb6 52%,#cfd3d9 70%,#f1f2f4 100%);
+  --gold:linear-gradient(180deg,#fbf0d4 0%,#e3c585 38%,#b98f45 54%,#d8b670 72%,#f6e6bd 100%);
+  --ok:#7fe0a8; --heart:#ff5a7a;
   --safe-top:env(safe-area-inset-top); --safe-bot:env(safe-area-inset-bottom);
+  --serif:"Instrument Serif",Georgia,serif; --sans:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Rounded","Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
-body{min-height:100vh;overscroll-behavior-y:contain}
-button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+html,body{margin:0;min-height:100%;background:#0b0f14;color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+body{overscroll-behavior-y:contain}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit;padding:0}
 input,textarea,select{font:inherit;color:inherit}
 .hidden{display:none!important}
 
-/* Header */
-header{position:sticky;top:0;z-index:10;padding:calc(var(--safe-top) + 14px) 20px 14px;
-  background:linear-gradient(135deg,var(--accent2),var(--accent) 60%,var(--deep));color:#fff;
-  box-shadow:0 4px 20px rgba(140,46,30,.18)}
-header h1{margin:0;font-size:22px;letter-spacing:.2px}
-header p{margin:2px 0 0;opacity:.9;font-size:14px}
-.progress{margin-top:12px;height:10px;border-radius:99px;background:rgba(255,255,255,.3);overflow:hidden}
-.progress>div{height:100%;background:#fff;border-radius:99px;transition:width .6s ease}
+/* ---------- Bakgrund ---------- */
+#bg{position:fixed;inset:0;z-index:0;overflow:hidden;background:#0b0f14}
+#bg .layer{position:absolute;inset:-2%;background-size:cover;background-position:center;opacity:0;transition:opacity 1s ease, transform 12s ease-out;transform:scale(1.06)}
+#bg .layer.on{opacity:1;transform:scale(1)}
+#bg::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(8,11,16,.55) 0%,rgba(8,11,16,.35) 28%,rgba(8,11,16,.72) 62%,rgba(8,11,16,.92) 100%)}
+.wrap{position:relative;z-index:1}
 
-main{padding:16px 16px calc(var(--safe-bot) + 110px);max-width:640px;margin:0 auto}
+/* ---------- Header ---------- */
+header{padding:calc(var(--safe-top) + 26px) 22px 10px;max-width:640px;margin:0 auto}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+header h1{font-family:var(--serif);font-weight:400;font-size:46px;line-height:1;margin:6px 0 0;letter-spacing:-.01em;text-shadow:0 2px 24px rgba(0,0,0,.45)}
+header h1 em{font-style:italic;color:#f3e2b8}
+.sub{margin-top:8px;font-size:14px;color:var(--muted)}
+.prog{margin-top:18px;display:flex;align-items:center;gap:12px}
+.bar{flex:1;height:4px;border-radius:9px;background:rgba(255,255,255,.16);overflow:hidden}
+.bar>div{height:100%;background:var(--gold);border-radius:9px;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.pct{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;color:#f3e2b8}
 
-/* Chips */
-.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}
+main{padding:10px 16px calc(var(--safe-bot) + 120px);max-width:640px;margin:0 auto}
+
+/* ---------- Glas ---------- */
+.glass{background:var(--glass);backdrop-filter:blur(22px) saturate(140%);-webkit-backdrop-filter:blur(22px) saturate(140%);border:1px solid var(--line);border-radius:22px}
+
+/* ---------- Chips ---------- */
+.chips{display:flex;gap:8px;overflow-x:auto;padding:6px 2px 14px;scrollbar-width:none;margin:0 -2px}
 .chips::-webkit-scrollbar{display:none}
-.chip{flex:0 0 auto;padding:8px 14px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-size:14px;font-weight:600;color:var(--muted)}
-.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip{flex:0 0 auto;padding:9px 15px;border-radius:99px;font-size:13px;font-weight:600;color:var(--ink);
+  background:rgba(255,255,255,.08);border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:all .2s}
+.chip.on{background:var(--silver);color:#15181d;border-color:rgba(255,255,255,.8);box-shadow:inset 0 1px 0 #fff,0 4px 14px rgba(0,0,0,.35)}
 
-/* Missions */
-.mission{display:flex;align-items:center;gap:14px;background:var(--card);border-radius:18px;padding:14px;margin-bottom:10px;
-  box-shadow:0 1px 3px rgba(43,26,20,.06);border:1px solid var(--line);width:100%;text-align:left;transition:transform .15s}
-.mission:active{transform:scale(.98)}
-.mission .em{font-size:30px;width:52px;height:52px;display:grid;place-items:center;background:var(--bg);border-radius:14px;flex:0 0 auto;overflow:hidden}
-.mission .em img{width:100%;height:100%;object-fit:cover}
-.mission .t{font-weight:700;font-size:16px;line-height:1.25}
-.mission .c{font-size:13px;color:var(--muted);margin-top:2px}
-.mission .chk{margin-left:auto;flex:0 0 auto;width:28px;height:28px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:15px}
-.mission.done .chk{background:var(--ok);border-color:var(--ok);color:#fff}
+/* ---------- Uppdrag ---------- */
+.mission{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:10px 14px 10px 10px;margin-bottom:10px;transition:transform .18s}
+.mission:active{transform:scale(.985)}
+.thumb{width:62px;height:62px;border-radius:15px;flex:0 0 auto;background:#222 center/cover;position:relative;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.thumb .em{position:absolute;inset:0;display:grid;place-items:center;font-size:26px}
+.mission .t{font-weight:700;font-size:15.5px;line-height:1.3}
+.mission .c{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-top:4px}
+.ring{margin-left:auto;flex:0 0 auto;width:28px;height:28px;border-radius:50%;border:1.5px solid rgba(255,255,255,.35);display:grid;place-items:center}
+.mission.done .ring{background:var(--gold);border:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 3px 10px rgba(0,0,0,.35)}
+.mission.done .ring svg{stroke:#3b2a0c}
 .mission.done .t{color:var(--muted)}
-.addbtn{width:100%;padding:14px;border-radius:18px;border:2px dashed #e6cbb6;color:var(--deep);font-weight:700;margin-top:6px}
+.section-label{font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);margin:20px 4px 10px}
 
-/* Feed */
-.post{background:var(--card);border-radius:22px;overflow:hidden;margin-bottom:18px;border:1px solid var(--line);box-shadow:0 2px 8px rgba(43,26,20,.06)}
-.post .ph{display:flex;align-items:center;gap:10px;padding:12px 14px}
-.avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--accent2),var(--deep));color:#fff;display:grid;place-items:center;font-weight:800;flex:0 0 auto}
+/* ---------- Flöde ---------- */
+.post{overflow:hidden;margin-bottom:18px}
+.post .ph{display:flex;align-items:center;gap:11px;padding:13px 14px}
+.avatar{width:36px;height:36px;border-radius:50%;background:var(--gold);color:#3b2a0c;display:grid;place-items:center;font-weight:800;font-size:14px;flex:0 0 auto;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 2px 8px rgba(0,0,0,.3)}
 .post .who{font-weight:700;font-size:15px}
-.post .when{font-size:12px;color:var(--muted)}
-.post .tag{margin-left:auto;font-size:12px;font-weight:700;background:#fdeee3;color:var(--deep);padding:5px 10px;border-radius:99px;max-width:45%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.post img.main{width:100%;display:block;background:#f3e6da;min-height:200px;object-fit:cover}
-.post .cap{padding:12px 14px 4px;font-size:15px;line-height:1.4;white-space:pre-wrap}
-.post .acts{display:flex;gap:18px;padding:8px 14px;align-items:center}
-.post .acts button{display:flex;align-items:center;gap:6px;font-weight:700;color:var(--muted);font-size:15px}
-.post .acts .liked{color:#e0364f}
-.post .acts .heart{font-size:22px;transition:transform .2s}
-.post .acts .liked .heart{transform:scale(1.15)}
-.post .del{margin-left:auto;font-size:13px}
-.comments{padding:0 14px 12px}
-.cm{font-size:14px;margin:6px 0;line-height:1.35}
-.cm b{margin-right:4px}
-.cform{display:flex;gap:8px;margin-top:8px}
-.cform input{flex:1;padding:10px 12px;border-radius:99px;border:1px solid var(--line);background:var(--bg);outline:none}
-.cform button{color:var(--accent);font-weight:800;padding:0 6px}
-.empty{text-align:center;color:var(--muted);padding:50px 20px;line-height:1.5}
-.empty .big{font-size:52px}
+.post .when{font-size:12px;color:var(--faint)}
+.post .tag{margin-left:auto;font-size:11px;font-weight:700;letter-spacing:.04em;color:#f3e2b8;border:1px solid rgba(243,226,184,.35);padding:5px 10px;border-radius:99px;max-width:46%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.post img.main{width:100%;display:block;background:#111;min-height:220px;object-fit:cover}
+.post .cap{padding:14px 16px 4px;font-size:15px;line-height:1.5;white-space:pre-wrap}
+.acts{display:flex;gap:20px;padding:10px 16px;align-items:center}
+.acts button{display:flex;align-items:center;gap:7px;font-weight:700;color:var(--muted);font-size:14px}
+.acts svg{width:22px;height:22px}
+.acts .liked{color:var(--heart)}
+.acts .liked svg{fill:var(--heart);stroke:var(--heart)}
+.acts .del{margin-left:auto;font-size:12px;color:var(--faint)}
+.likers{padding:0 16px 6px;font-size:13px;color:var(--muted)}
+.comments{padding:2px 16px 14px}
+.cm{font-size:14px;margin:7px 0;line-height:1.4}
+.cm b{margin-right:6px}
+.cform{display:flex;gap:8px;margin-top:10px}
+.cform input{flex:1;padding:11px 14px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.07);outline:none;font-size:15px}
+.cform input::placeholder{color:var(--faint)}
+.cform button{font-weight:800;padding:0 14px;border-radius:99px;background:var(--silver);color:#15181d;font-size:13px}
+.empty{text-align:center;color:var(--muted);padding:48px 24px;line-height:1.6}
+.empty h3{font-family:var(--serif);font-weight:400;font-size:30px;margin:0 0 6px;color:var(--ink)}
 
-/* Nav */
-nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-  border-top:1px solid var(--line);display:flex;justify-content:space-around;align-items:center;padding:8px 8px calc(var(--safe-bot) + 8px)}
-nav button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:700;color:var(--muted);padding:4px 14px}
-nav button .i{font-size:23px}
-nav button.on{color:var(--accent)}
-nav .fab{width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,var(--accent2),var(--accent));color:#fff;font-size:30px;
-  margin-top:-34px;box-shadow:0 8px 20px rgba(224,102,63,.45);display:grid;place-items:center;padding:0}
+/* ---------- Knappar ---------- */
+.btn{position:relative;overflow:hidden;width:100%;padding:16px;border-radius:16px;font-weight:800;font-size:16px;letter-spacing:.02em;margin-top:18px;
+  background:var(--silver);color:#15181d;border:1px solid rgba(255,255,255,.75);
+  box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 rgba(0,0,0,.2),0 10px 26px rgba(0,0,0,.4);transition:transform .15s}
+.btn::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-20deg);animation:shine 4.5s ease-in-out infinite}
+@keyframes shine{0%,70%{left:-60%}100%{left:130%}}
+.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.6}
+.btn.gold{background:var(--gold);color:#3b2a0c;border-color:rgba(255,244,214,.8)}
+.btn.ghost{background:rgba(255,255,255,.08);color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.btn.ghost::after{display:none}
 
-/* Sheet */
-.backdrop{position:fixed;inset:0;background:rgba(43,26,20,.45);z-index:40;opacity:0;pointer-events:none;transition:opacity .25s}
+/* ---------- Nav ---------- */
+nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--safe-bot) + 14px);z-index:20;width:min(92vw,420px);
+  display:flex;justify-content:space-around;align-items:center;padding:8px 10px;border-radius:26px;
+  background:rgba(14,17,22,.62);backdrop-filter:blur(24px) saturate(150%);-webkit-backdrop-filter:blur(24px) saturate(150%);border:1px solid var(--line);box-shadow:0 14px 40px rgba(0,0,0,.45)}
+nav button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;font-weight:700;letter-spacing:.04em;color:var(--faint);padding:6px 12px;transition:color .2s}
+nav button svg{width:23px;height:23px}
+nav button.on{color:var(--ink)}
+nav button.on svg{stroke:#f3e2b8}
+nav .fab{width:58px;height:58px;border-radius:50%;background:var(--gold);margin-top:-30px;padding:0;display:grid;place-items:center;
+  border:1px solid rgba(255,244,214,.8);box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 -2px 0 rgba(0,0,0,.18),0 10px 26px rgba(0,0,0,.5)}
+nav .fab svg{stroke:#3b2a0c;width:26px;height:26px}
+
+/* ---------- Sheet ---------- */
+.backdrop{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:40;opacity:0;pointer-events:none;transition:opacity .3s}
 .backdrop.open{opacity:1;pointer-events:auto}
-.sheet{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--bg);border-radius:26px 26px 0 0;max-height:90vh;overflow-y:auto;
-  padding:10px 20px calc(var(--safe-bot) + 24px);transform:translateY(105%);transition:transform .3s cubic-bezier(.2,.9,.3,1);max-width:640px;margin:0 auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:50;max-width:640px;margin:0 auto;max-height:92vh;overflow-y:auto;
+  background:rgba(16,19,24,.9);backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);border:1px solid var(--line);border-bottom:0;
+  border-radius:28px 28px 0 0;transform:translateY(105%);transition:transform .38s cubic-bezier(.2,.9,.25,1)}
 .sheet.open{transform:translateY(0)}
-.grab{width:44px;height:5px;border-radius:9px;background:#dcc7b8;margin:4px auto 14px}
-.sheet h2{margin:0 0 6px;font-size:22px}
-.sheet .bigem{font-size:56px;text-align:center}
-.sheet p.d{color:var(--muted);line-height:1.45;margin:6px 0 16px}
-label.l{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
-.field{width:100%;padding:13px 14px;border-radius:14px;border:1px solid var(--line);background:#fff;outline:none;font-size:16px}
-textarea.field{min-height:90px;resize:vertical}
-.btn{width:100%;padding:15px;border-radius:16px;background:linear-gradient(135deg,var(--accent2),var(--accent));color:#fff;font-weight:800;font-size:17px;margin-top:18px;box-shadow:0 6px 16px rgba(224,102,63,.35)}
-.btn:disabled{opacity:.55}
-.btn.ghost{background:#fff;color:var(--deep);box-shadow:none;border:1px solid var(--line)}
-.pickimg{width:100%;aspect-ratio:4/3;border-radius:18px;border:2px dashed #e6cbb6;display:grid;place-items:center;color:var(--muted);font-weight:700;overflow:hidden;background:#fff;text-align:center}
+.sheet .inner{padding:8px 22px calc(var(--safe-bot) + 26px)}
+.grab{width:42px;height:5px;border-radius:9px;background:rgba(255,255,255,.3);margin:10px auto 14px;position:relative;z-index:2}
+.hero{position:relative;height:260px;margin:-34px 0 0;background:#222 center/cover;border-radius:28px 28px 0 0}
+.hero::after{content:"";position:absolute;inset:0;border-radius:28px 28px 0 0;background:linear-gradient(180deg,rgba(0,0,0,.25) 0%,rgba(0,0,0,0) 35%,rgba(16,19,24,.95) 100%)}
+.hero .ht{position:absolute;left:22px;right:22px;bottom:16px;z-index:1}
+.hero h2{font-family:var(--serif);font-weight:400;font-size:36px;line-height:1.05;margin:4px 0 0;text-shadow:0 2px 18px rgba(0,0,0,.6)}
+.sheet h2.plain{font-family:var(--serif);font-weight:400;font-size:34px;margin:6px 0 4px}
+.sheet p.d{color:var(--muted);line-height:1.55;margin:10px 0 0;font-size:15px}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#3b2a0c;background:var(--gold);padding:6px 12px;border-radius:99px;margin-top:16px}
+label.l{display:block;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--faint);margin:18px 0 8px}
+.field{width:100%;padding:14px 15px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.07);outline:none;font-size:16px;color:var(--ink)}
+.field:focus{border-color:rgba(243,226,184,.6)}
+.field::placeholder{color:var(--faint)}
+select.field option{color:#111}
+textarea.field{min-height:96px;resize:vertical}
+.pickimg{width:100%;aspect-ratio:4/3;border-radius:18px;border:1.5px dashed rgba(255,255,255,.28);display:grid;place-items:center;color:var(--muted);font-weight:600;overflow:hidden;background:rgba(255,255,255,.05);text-align:center;gap:8px}
 .pickimg img{width:100%;height:100%;object-fit:cover}
-.thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
-.thumbs img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px}
-.err{color:#c0392b;font-size:14px;margin-top:10px;min-height:18px}
+.thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}
+.thumbs img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px}
+.err{color:#ff9aa8;font-size:14px;margin-top:10px;min-height:18px}
 
-/* Onboarding */
-#onboard{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:calc(var(--safe-top) + 30px) 26px calc(var(--safe-bot) + 30px);
-  background:linear-gradient(180deg,#ffb36b 0%,var(--accent) 45%,var(--deep) 100%);color:#fff}
-#onboard .logo{font-size:72px;text-align:center}
-#onboard h1{text-align:center;margin:8px 0 4px;font-size:30px}
-#onboard p{text-align:center;opacity:.92;margin:0 0 26px;line-height:1.45}
-#onboard .field{color:var(--ink);border:0}
-#onboard label.l{color:#fff}
-#onboard .btn{background:#fff;color:var(--deep);box-shadow:0 8px 20px rgba(0,0,0,.2)}
-#onboard .err{color:#fff;font-weight:700;text-align:center}
+/* ---------- Start ---------- */
+#onboard{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:calc(var(--safe-top) + 30px) 24px calc(var(--safe-bot) + 34px);max-width:520px;margin:0 auto}
+#onboard h1{font-family:var(--serif);font-weight:400;font-size:58px;line-height:.95;margin:10px 0 12px;text-shadow:0 2px 30px rgba(0,0,0,.5)}
+#onboard h1 em{color:#f3e2b8}
+#onboard p.lead{color:var(--muted);line-height:1.55;margin:0 0 22px;font-size:16px}
+#onboard .err{text-align:center;font-weight:700}
 
-/* Me */
-.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin-bottom:14px}
-.card h3{margin:0 0 8px}
-.card p,.card li{color:var(--muted);line-height:1.5;font-size:15px}
-.stat{display:flex;gap:10px}
-.stat div{flex:1;text-align:center;background:var(--bg);border-radius:14px;padding:12px 4px}
-.stat b{display:block;font-size:24px;color:var(--deep)}
-.stat span{font-size:12px;color:var(--muted);font-weight:700}
+/* ---------- Jag ---------- */
+.card{padding:20px;margin-bottom:14px}
+.card h3{margin:0 0 10px;font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
+.card p,.card li{color:var(--muted);line-height:1.6;font-size:15px}
+.card ol{padding-left:20px;margin:0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stats div{text-align:center;padding:14px 4px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid var(--line)}
+.stats b{display:block;font-family:var(--serif);font-weight:400;font-size:36px;line-height:1;color:#f3e2b8}
+.stats span{font-size:10.5px;color:var(--faint);font-weight:700;letter-spacing:.16em}
+.people{display:flex;flex-wrap:wrap;gap:8px}
+.people span{display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border-radius:99px;background:rgba(255,255,255,.07);border:1px solid var(--line);font-size:14px;font-weight:600}
+.people i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:800;background:var(--silver);color:#15181d}
+.people i.e{background:var(--gold);color:#3b2a0c}
 
-.toast{position:fixed;left:50%;top:calc(var(--safe-top) + 14px);transform:translate(-50%,-150%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:99px;
-  font-weight:700;z-index:100;transition:transform .35s cubic-bezier(.2,.9,.3,1);max-width:90vw;text-align:center}
+.toast{position:fixed;left:50%;top:calc(var(--safe-top) + 14px);transform:translate(-50%,-160%);background:rgba(16,19,24,.88);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  border:1px solid var(--line);color:var(--ink);padding:12px 20px;border-radius:99px;font-weight:700;font-size:14px;z-index:100;transition:transform .4s cubic-bezier(.2,.9,.3,1);max-width:90vw;text-align:center}
 .toast.show{transform:translate(-50%,0)}
-.confetti{position:fixed;top:-20px;font-size:26px;z-index:90;pointer-events:none;animation:fall 2.4s ease-in forwards}
-@keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:.7}}
-.spin{display:inline-block;width:18px;height:18px;border:3px solid rgba(255,255,255,.5);border-top-color:#fff;border-radius:50%;animation:sp 0.8s linear infinite;vertical-align:-3px}
+.spark{position:fixed;top:-12px;width:8px;height:14px;border-radius:2px;z-index:90;pointer-events:none;animation:fall 2.6s cubic-bezier(.3,.6,.5,1) forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.2}}
+.spin{display:inline-block;width:18px;height:18px;border:2.5px solid rgba(0,0,0,.2);border-top-color:#15181d;border-radius:50%;animation:sp .8s linear infinite;vertical-align:-3px}
+.spin.light{border-color:rgba(255,255,255,.25);border-top-color:#fff}
 @keyframes sp{to{transform:rotate(360deg)}}
+.fade{animation:fadeup .45s ease both}
+@keyframes fadeup{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+svg.i{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 </style>
 </head>
 <body>
+<div id="bg"><div class="layer"></div><div class="layer"></div></div>
 
-<!-- Onboarding -->
+<div class="wrap">
+<!-- Start -->
 <section id="onboard" class="hidden">
-  <div class="logo">🦘</div>
-  <h1>Emilias Australien</h1>
-  <p>Uppdrag, äventyr och hälsningar<br>från andra sidan jorden.</p>
+  <div class="eyebrow">Perth · Western Australia</div>
+  <h1>Emilias<br><em>Australien</em></h1>
+  <p class="lead">Uppdrag, äventyr och hälsningar från andra sidan jorden.</p>
   <label class="l" for="obName">Ditt namn</label>
   <input id="obName" class="field" placeholder="T.ex. Christopher" autocomplete="name">
   <label class="l" for="obCode">Kod</label>
   <input id="obCode" class="field" placeholder="Koden du fått" autocapitalize="none" autocorrect="off" spellcheck="false">
-  <button id="obGo" class="btn">Kör! 🌏</button>
+  <button id="obGo" class="btn gold">Kom in</button>
   <div id="obErr" class="err"></div>
 </section>
 
 <!-- App -->
 <section id="app" class="hidden">
   <header>
-    <h1 id="hTitle">Uppdrag</h1>
-    <p id="hSub"></p>
-    <div class="progress" id="hProg"><div id="hBar" style="width:0%"></div></div>
+    <div class="eyebrow" id="hEye"></div>
+    <h1 id="hTitle"></h1>
+    <div class="sub" id="hSub"></div>
+    <div class="prog" id="hProg"><div class="bar"><div id="hBar" style="width:0%"></div></div><div class="pct" id="hPct">0%</div></div>
   </header>
   <main>
     <div id="vMissions"></div>
     <div id="vFeed" class="hidden"></div>
     <div id="vMe" class="hidden"></div>
   </main>
-  <nav>
-    <button data-v="Missions" class="on"><span class="i">🗺️</span>Uppdrag</button>
-    <button id="fab" class="fab hidden" aria-label="Ladda upp">📸</button>
-    <button data-v="Feed"><span class="i">💌</span>Flöde</button>
-    <button data-v="Me"><span class="i">👤</span>Jag</button>
-  </nav>
 </section>
+</div>
+
+<nav id="nav" class="hidden">
+  <button data-v="Missions" class="on"><svg class="i" viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>Uppdrag</button>
+  <button data-v="Feed"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m3 15 5-5 4 4 3-3 6 6"/><circle cx="16" cy="9" r="1.5"/></svg>Flöde</button>
+  <button id="fab" class="fab hidden" aria-label="Ladda upp"><svg class="i" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
+  <button data-v="Me"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Jag</button>
+</nav>
 
 <div class="backdrop" id="backdrop"></div>
 <div class="sheet" id="sheet"><div class="grab"></div><div id="sheetBody"></div></div>
@@ -187,14 +241,48 @@ const SUPABASE_URL = 'https://ptehgtkksndhnbcohbht.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_3MM5tiA3E0AP8QBFak4rEg_Q1QyICIY';
 const sb = createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: true, autoRefreshToken: true } });
 
+/* ---------- Bilder ---------- */
+// "u:<id>" = fri bild från Unsplash, annars en fil i repot (t.ex. images/kanguru.jpg)
+const U = id => 'u:'+id;
+const BG = {
+  start:   U('1662673053425-924b45c185d0'),   // Perth skyline i solnedgång
+  missions:U('1742972091491-3d627bfdce62'),   // turkost vatten, Rottnest
+  feed:    U('1543852942-5074cb5a8bbf'),      // Perth på natten
+  me:      'images/busselton-jetty.jpg'
+};
+const FALLBACK = { 'images/busselton-jetty.jpg':U('1683496422145-59a41ac8285e'), 'images/kanguru.jpg':U('1741015363577-7e625f060fea'),
+  'images/optus-stadium.jpg':U('1662673053425-924b45c185d0'), 'images/elizabeth-quay.jpg':U('1596826063323-9a60b8d11e72'), 'images/swan-river.jpg':U('1662673053425-924b45c185d0') };
+const CAT_BG = {
+  'Djur':U('1741015363577-7e625f060fea'), 'Natur':U('1583838051812-71898f2f7a22'), 'Upplevelser':U('1794201405792-c3340c65ad7c'),
+  'Mat':U('1697748836791-9ddf7e616ece'), 'Hälsningar hem':U('1783978575766-a0ec10672ff0'), 'Klara':U('1621452575757-5cdc93bf4075'), 'Kvar':U('1742972091491-3d627bfdce62')
+};
+const url = (s,w=1200) => !s ? '' : s.startsWith('u:') ? `https://images.unsplash.com/photo-${s.slice(2)}?auto=format&fit=crop&w=${w}&q=72` : s;
+const loadable = src => new Promise(res=>{ const i=new Image(); i.onload=()=>res(true); i.onerror=()=>res(false); i.src=src; });
+async function resolveImg(s,w){ if(!s) return ''; const u=url(s,w); if(s.startsWith('u:')) return u; return (await loadable(u)) ? u : url(FALLBACK[s],w); }
+
+let bgIdx=0, bgCur='';
+async function setBg(s){
+  const u = await resolveImg(s, Math.round(Math.min(1600, window.innerWidth*2)));
+  if(!u || u===bgCur) return; bgCur=u; await loadable(u);
+  const layers=document.querySelectorAll('#bg .layer'); bgIdx=1-bgIdx;
+  layers[bgIdx].style.backgroundImage=`url("${u}")`;
+  requestAnimationFrame(()=>{ layers[bgIdx].classList.add('on'); layers[1-bgIdx].classList.remove('on'); });
+}
+
+/* ---------- Hjälp ---------- */
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const S = { uid:null, me:null, missions:[], posts:[], likes:[], comments:[], members:{}, urls:{}, cat:'Alla', view:'Missions' };
-
-/* ---------- Hjälp ---------- */
-function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'),2600); }
-function confetti(){ const e=['🎉','🦘','🐨','⭐','🌏','✨','🏄']; for(let i=0;i<28;i++){ const d=document.createElement('div'); d.className='confetti'; d.textContent=e[i%e.length];
-  d.style.left=Math.random()*100+'vw'; d.style.animationDelay=Math.random()*0.6+'s'; document.body.appendChild(d); setTimeout(()=>d.remove(),3200);} }
+const ICON = {
+  check:'<svg class="i" viewBox="0 0 24 24" width="15" height="15" style="stroke-width:2.6"><path d="m5 12 5 5 9-10"/></svg>',
+  heart:'<svg class="i" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9.2-9A5 5 0 0 1 12 6a5 5 0 0 1 9.2 5C19 15.6 12 20 12 20z"/></svg>',
+  chat:'<svg class="i" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>',
+  cam:'<svg class="i" viewBox="0 0 24 24" width="30" height="30"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>'
+};
+function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'),2800); }
+function celebrate(){ const c=['#f6e6bd','#d8b670','#ffffff','#cfd3d9','#b98f45']; for(let i=0;i<40;i++){ const d=document.createElement('div'); d.className='spark';
+  d.style.left=Math.random()*100+'vw'; d.style.background=c[i%c.length]; d.style.animationDelay=Math.random()*.7+'s'; d.style.width=(5+Math.random()*5)+'px';
+  document.body.appendChild(d); setTimeout(()=>d.remove(),3500);} }
 function ago(ts){ const s=(Date.now()-new Date(ts))/1000;
   if(s<60) return 'nyss'; if(s<3600) return Math.floor(s/60)+' min sedan'; if(s<86400) return Math.floor(s/3600)+' tim sedan';
   if(s<86400*7) return Math.floor(s/86400)+' d sedan';
@@ -203,13 +291,15 @@ const initials = n => (n||'?').trim().charAt(0).toUpperCase();
 const nameOf = uid => S.members[uid]?.name || 'Någon';
 const isEmilia = () => S.me?.role === 'emilia';
 const emiliaName = () => Object.values(S.members).find(m=>m.role==='emilia')?.name || 'Emilia';
+const missionImg = m => m.image || CAT_BG[m.category] || BG.missions;
 
-function openSheet(html){ $('#sheetBody').innerHTML=html; $('#sheet').classList.add('open'); $('#backdrop').classList.add('open'); }
+function openSheet(html){ $('#sheetBody').innerHTML=html; $('#sheet').scrollTop=0; $('#sheet').classList.add('open'); $('#backdrop').classList.add('open'); }
 function closeSheet(){ $('#sheet').classList.remove('open'); $('#backdrop').classList.remove('open'); }
 $('#backdrop').onclick = closeSheet;
 
 /* ---------- Start ---------- */
 async function boot(){
+  setBg(BG.start);
   const { data:{ session } } = await sb.auth.getSession();
   if(session){
     S.uid = session.user.id;
@@ -222,25 +312,25 @@ async function boot(){
 $('#obGo').onclick = async () => {
   const name=$('#obName').value.trim(), code=$('#obCode').value.trim(), btn=$('#obGo');
   $('#obErr').textContent='';
-  if(!name || !code){ $('#obErr').textContent='Fyll i både namn och kod 🙂'; return; }
-  btn.disabled=true; btn.innerHTML='<span class="spin" style="border-top-color:var(--deep)"></span>';
+  if(!name || !code){ $('#obErr').textContent='Fyll i både namn och kod'; return; }
+  btn.disabled=true; btn.innerHTML='<span class="spin"></span>';
   try{
     let { data:{ session } } = await sb.auth.getSession();
     if(!session){ const r = await sb.auth.signInAnonymously(); if(r.error) throw r.error; session=r.data.session; }
     S.uid = session.user.id;
     const { error } = await sb.rpc('join_with_code', { p_code:code, p_name:name });
-    if(error) throw new Error(error.message.includes('Fel kod') ? 'Fel kod – testa igen!' : error.message);
+    if(error) throw new Error(error.message.includes('Fel kod') ? 'Fel kod – testa igen' : error.message);
     const { data } = await sb.from('members').select('*').eq('user_id', S.uid).single();
     S.me = data; $('#onboard').classList.add('hidden'); startApp(true);
   }catch(e){ $('#obErr').textContent = e.message || 'Något gick fel'; }
-  btn.disabled=false; btn.textContent='Kör! 🌏';
+  btn.disabled=false; btn.textContent='Kom in';
 };
 
 async function startApp(fresh){
-  $('#app').classList.remove('hidden');
+  $('#app').classList.remove('hidden'); $('#nav').classList.remove('hidden');
   $('#fab').classList.toggle('hidden', !isEmilia());
   await loadAll();
-  if(fresh){ confetti(); toast(isEmilia() ? 'Välkommen Emilia! Äventyret börjar nu 🦘' : `Välkommen ${S.me.name}! 💛`); }
+  if(fresh){ celebrate(); toast(isEmilia() ? 'Välkommen Emilia – äventyret börjar nu' : `Välkommen ${S.me.name}`); }
 }
 
 /* ---------- Data ---------- */
@@ -275,15 +365,26 @@ function render(){
   const done = new Set(S.posts.filter(p=>p.mission_id).map(p=>p.mission_id));
   const total = S.missions.length, n = S.missions.filter(m=>done.has(m.id)).length;
   const pct = total ? Math.round(n/total*100) : 0;
-  $('#hBar').style.width = pct+'%';
-  $('#hProg').classList.toggle('hidden', S.view==='Me');
-  if(S.view==='Missions'){ $('#hTitle').textContent='Uppdrag 🗺️'; $('#hSub').textContent=`${n} av ${total} klara · ${pct}%`; renderMissions(done); }
-  if(S.view==='Feed'){ $('#hTitle').textContent='Flöde 💌'; $('#hSub').textContent=`${S.posts.length} hälsningar från ${emiliaName()}`; renderFeed(); }
-  if(S.view==='Me'){ $('#hTitle').textContent='Jag 👤'; $('#hSub').textContent=S.me.name; renderMe(n,total); }
+  $('#hBar').style.width = pct+'%'; $('#hPct').textContent = pct+'%';
+  $('#hProg').classList.toggle('hidden', S.view!=='Missions');
+  if(S.view==='Missions'){
+    $('#hEye').textContent='Perth bucket list'; $('#hTitle').innerHTML='Uppdrag'; $('#hSub').textContent=`${n} av ${total} klara`;
+    setBg(S.cat==='Alla' ? BG.missions : (CAT_BG[S.cat] || BG.missions)); renderMissions(done);
+  }
+  if(S.view==='Feed'){
+    $('#hEye').textContent='Hälsningar hem'; $('#hTitle').innerHTML='Flöde'; $('#hSub').textContent=`${S.posts.length} ${S.posts.length===1?'inlägg':'inlägg'} från ${emiliaName()}`;
+    setBg(BG.feed); renderFeed();
+  }
+  if(S.view==='Me'){
+    $('#hEye').textContent=isEmilia()?'Resenär':'Familj & vänner'; $('#hTitle').innerHTML=esc(S.me.name); $('#hSub').textContent='';
+    setBg(BG.me); renderMe(n,total);
+  }
 }
 
 /* ---------- Uppdrag ---------- */
 function thumbFor(mid){ const p=S.posts.find(p=>p.mission_id===mid && p.image_path && S.urls[p.image_path]); return p ? S.urls[p.image_path] : null; }
+function thumbStyle(m, done){ const own = done && thumbFor(m.id); const src = own || url(missionImg(m), 200);
+  return `style="background-image:url('${src}')" data-src="${esc(missionImg(m))}"`; }
 
 function renderMissions(done){
   const cats = ['Alla','Kvar','Klara', ...new Set(S.missions.map(m=>m.category))];
@@ -291,26 +392,31 @@ function renderMissions(done){
   if(S.cat==='Kvar') list=list.filter(m=>!done.has(m.id));
   else if(S.cat==='Klara') list=list.filter(m=>done.has(m.id));
   else if(S.cat!=='Alla') list=list.filter(m=>m.category===S.cat);
+  const groups = S.cat==='Alla' ? [...new Set(list.map(m=>m.category))].map(c=>[c, list.filter(m=>m.category===c)]) : [[null, list]];
   $('#vMissions').innerHTML = `
     <div class="chips">${cats.map(c=>`<button class="chip ${c===S.cat?'on':''}" data-c="${esc(c)}">${esc(c)}</button>`).join('')}</div>
-    ${list.map(m=>{ const d=done.has(m.id), th=d&&thumbFor(m.id);
-      return `<button class="mission ${d?'done':''}" data-id="${m.id}">
-        <div class="em">${th?`<img src="${th}" alt="">`:esc(m.emoji||'⭐')}</div>
+    ${list.length ? groups.map(([g,items])=>`${g?`<div class="section-label">${esc(g)}</div>`:''}${items.map(m=>{ const d=done.has(m.id);
+      return `<button class="mission glass fade ${d?'done':''}" data-id="${m.id}">
+        <div class="thumb" ${thumbStyle(m,d)}></div>
         <div><div class="t">${esc(m.title)}</div><div class="c">${esc(m.category)}</div></div>
-        <div class="chk">${d?'✓':''}</div></button>`; }).join('') || '<div class="empty"><div class="big">🏝️</div>Inga uppdrag här än.</div>'}`;
+        <div class="ring">${d?ICON.check:''}</div></button>`; }).join('')}`).join('')
+      : `<div class="empty glass"><h3>${S.cat==='Klara'?'Inget klart än':'Allt klart!'}</h3>${S.cat==='Klara'?'Första uppdraget väntar.':'Alla uppdrag i den här kategorin är gjorda.'}</div>`}`;
   $('#vMissions').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{ S.cat=b.dataset.c; render(); });
   $('#vMissions').querySelectorAll('.mission').forEach(b=>b.onclick=()=>openMission(+b.dataset.id));
+  // ersätt repo-bilder som saknas med reservbild
+  $('#vMissions').querySelectorAll('.thumb[data-src^="images/"]').forEach(async t=>{ if(t.style.backgroundImage.includes('supabase')) return; const u=await resolveImg(t.dataset.src,200); t.style.backgroundImage=`url('${u}')`; });
 }
 
-function openMission(id){
+async function openMission(id){
   const m=S.missions.find(x=>x.id===id); const posts=S.posts.filter(p=>p.mission_id===id);
+  const hero = await resolveImg(missionImg(m), 900);
   openSheet(`
-    <div class="bigem">${esc(m.emoji||'⭐')}</div>
-    <h2 style="text-align:center">${esc(m.title)}</h2>
-    <p class="d" style="text-align:center">${esc(m.description||'')}<br><small>${esc(m.category)}</small></p>
-    ${posts.length ? `<b>✅ Klarat!</b><div class="thumbs">${posts.filter(p=>S.urls[p.image_path]).map(p=>`<img src="${S.urls[p.image_path]}" data-pid="${p.id}">`).join('')}</div>` : ''}
-    ${isEmilia() ? `<button class="btn" id="doIt">${posts.length?'Ladda upp en till bild 📸':'Jag har klarat det! 📸'}</button>` : (posts.length?'':'<p class="d" style="text-align:center">Inte gjort än… 👀</p>')}
-  `);
+    <div class="hero" style="background-image:url('${hero}')"><div class="ht"><div class="eyebrow">${esc(m.category)}</div><h2>${esc(m.title)}</h2></div></div>
+    <div class="inner">
+      ${m.description?`<p class="d">${esc(m.description)}</p>`:''}
+      ${posts.length ? `<div class="badge">${ICON.check} Klarat</div><div class="thumbs">${posts.filter(p=>S.urls[p.image_path]).map(p=>`<img src="${S.urls[p.image_path]}" data-pid="${p.id}">`).join('')}</div>` : (isEmilia()?'':'<p class="d">Inte gjort än.</p>')}
+      ${isEmilia() ? `<button class="btn gold" id="doIt">${posts.length?'Ladda upp en till bild':'Jag har klarat det'}</button>` : ''}
+    </div>`);
   $('#doIt') && ($('#doIt').onclick=()=>openUpload(id));
   $('#sheetBody').querySelectorAll('.thumbs img').forEach(i=>i.onclick=()=>{ closeSheet(); goFeed(+i.dataset.pid); });
 }
@@ -323,42 +429,44 @@ function goFeed(pid){
 /* ---------- Uppladdning ---------- */
 let pickedBlob=null;
 async function compress(file){
-  const url=URL.createObjectURL(file);
+  const u=URL.createObjectURL(file);
   try{
-    const img=await new Promise((res,rej)=>{ const i=new Image(); i.onload=()=>res(i); i.onerror=rej; i.src=url; });
+    const img=await new Promise((res,rej)=>{ const i=new Image(); i.onload=()=>res(i); i.onerror=rej; i.src=u; });
     const max=1600, r=Math.min(1, max/Math.max(img.naturalWidth,img.naturalHeight));
     const c=document.createElement('canvas'); c.width=Math.round(img.naturalWidth*r); c.height=Math.round(img.naturalHeight*r);
     c.getContext('2d').drawImage(img,0,0,c.width,c.height);
     return await new Promise(res=>c.toBlob(res,'image/jpeg',0.82));
-  } finally { URL.revokeObjectURL(url); }
+  } finally { URL.revokeObjectURL(u); }
 }
 
 function openUpload(missionId){
   pickedBlob=null;
   const done=new Set(S.posts.filter(p=>p.mission_id).map(p=>p.mission_id));
   const opts=[...S.missions].sort((a,b)=>(done.has(a.id)-done.has(b.id))||a.sort-b.sort);
-  openSheet(`
-    <h2>Skicka hem en bild 📸</h2>
-    <p class="d">Ett klarat uppdrag eller bara en hälsning.</p>
-    <button class="pickimg" id="pick">Tryck för att ta eller välja en bild</button>
+  openSheet(`<div class="inner">
+    <div class="eyebrow" style="margin-top:6px">Skicka hem</div>
+    <h2 class="plain">En bild till Sverige</h2>
+    <p class="d" style="margin-top:0">Ett klarat uppdrag eller bara en hälsning.</p>
+    <label class="l">Bild</label>
+    <button class="pickimg" id="pick">${ICON.cam}<span>Ta eller välj en bild</span></button>
     <label class="l">Hör till uppdrag</label>
-    <select id="upM" class="field"><option value="">💌 Ingen – bara en hälsning</option>
-      ${opts.map(m=>`<option value="${m.id}" ${m.id===missionId?'selected':''}>${done.has(m.id)?'✅ ':''}${esc(m.emoji)} ${esc(m.title)}</option>`).join('')}</select>
+    <select id="upM" class="field"><option value="">Ingen – bara en hälsning</option>
+      ${opts.map(m=>`<option value="${m.id}" ${m.id===missionId?'selected':''}>${done.has(m.id)?'✓ ':''}${esc(m.title)}</option>`).join('')}</select>
     <label class="l">Text</label><textarea id="upC" class="field" maxlength="1000" placeholder="Berätta!"></textarea>
-    <button class="btn" id="upGo">Skicka hem 🚀</button><div class="err" id="upErr"></div>`);
+    <button class="btn gold" id="upGo">Skicka hem</button><div class="err" id="upErr"></div></div>`);
   $('#pick').onclick=()=>$('#fileInput').click();
   $('#upGo').onclick=doUpload;
 }
 $('#fileInput').onchange=async e=>{
   const f=e.target.files[0]; e.target.value=''; if(!f) return;
-  $('#pick').innerHTML='<span class="spin" style="border-color:#e6cbb6;border-top-color:var(--accent)"></span>';
+  $('#pick').innerHTML='<span class="spin light"></span>';
   try{ pickedBlob=await compress(f); $('#pick').innerHTML=`<img src="${URL.createObjectURL(pickedBlob)}">`; }
   catch{ $('#pick').textContent='Kunde inte läsa bilden – testa en annan'; }
 };
 async function doUpload(){
   const btn=$('#upGo'), caption=$('#upC').value.trim(), mid=$('#upM').value?+$('#upM').value:null;
   if(!pickedBlob && !caption){ $('#upErr').textContent='Lägg till en bild eller en text'; return; }
-  btn.disabled=true; btn.innerHTML='<span class="spin"></span> Skickar till Sverige…';
+  btn.disabled=true; btn.innerHTML='<span class="spin"></span>&nbsp; Skickar till Sverige…';
   try{
     let path=null;
     if(pickedBlob){
@@ -368,31 +476,31 @@ async function doUpload(){
     }
     const { error } = await sb.from('posts').insert({ mission_id:mid, caption:caption||null, image_path:path });
     if(error) throw error;
-    closeSheet(); confetti(); toast(mid?'Uppdrag klarat! 🎉':'Hälsningen är skickad! 💌');
+    closeSheet(); celebrate(); toast(mid?'Uppdrag klarat!':'Hälsningen är skickad');
     await loadAll(); goFeed(S.posts[0]?.id);
-  }catch(e){ $('#upErr').textContent=e.message||'Något gick fel'; btn.disabled=false; btn.textContent='Skicka hem 🚀'; }
+  }catch(e){ $('#upErr').textContent=e.message||'Något gick fel'; btn.disabled=false; btn.textContent='Skicka hem'; }
 }
 
 /* ---------- Flöde ---------- */
 function renderFeed(){
-  if(!S.posts.length){ $('#vFeed').innerHTML=`<div class="empty"><div class="big">🌏</div>Inga hälsningar än.<br>${isEmilia()?'Tryck på 📸 för att skicka den första!':`Snart kommer första bilden från ${esc(emiliaName())}!`}</div>`; return; }
+  if(!S.posts.length){ $('#vFeed').innerHTML=`<div class="empty glass fade"><h3>Inget här än</h3>${isEmilia()?'Tryck på kameran för att skicka din första hälsning hem.':`Snart kommer första bilden från ${esc(emiliaName())}.`}</div>`; return; }
   $('#vFeed').innerHTML = S.posts.map(p=>{
     const m=S.missions.find(x=>x.id===p.mission_id);
     const likes=S.likes.filter(l=>l.post_id===p.id), mine=likes.some(l=>l.user_id===S.uid);
     const cms=S.comments.filter(c=>c.post_id===p.id);
     const likers=likes.map(l=>nameOf(l.user_id));
-    return `<article class="post" id="p${p.id}">
+    return `<article class="post glass fade" id="p${p.id}">
       <div class="ph"><div class="avatar">${esc(initials(nameOf(p.user_id)))}</div>
         <div><div class="who">${esc(nameOf(p.user_id))}</div><div class="when">${ago(p.created_at)}</div></div>
-        ${m?`<div class="tag">${esc(m.emoji)} ${esc(m.title)}</div>`:''}</div>
+        ${m?`<div class="tag">${esc(m.title)}</div>`:''}</div>
       ${p.image_path && S.urls[p.image_path] ? `<img class="main" loading="lazy" src="${S.urls[p.image_path]}" alt="">`:''}
       ${p.caption?`<div class="cap">${esc(p.caption)}</div>`:''}
       <div class="acts">
-        <button class="${mine?'liked':''}" data-like="${p.id}"><span class="heart">${mine?'❤️':'🤍'}</span>${likes.length||''}</button>
-        <button data-cm="${p.id}"><span class="heart">💬</span>${cms.length||''}</button>
+        <button class="${mine?'liked':''}" data-like="${p.id}">${ICON.heart}${likes.length||''}</button>
+        <button data-cm="${p.id}">${ICON.chat}${cms.length||''}</button>
         ${p.user_id===S.uid?`<button class="del" data-del="${p.id}">Ta bort</button>`:''}
       </div>
-      ${likers.length?`<div class="comments" style="font-size:13px;color:var(--muted)">❤️ ${esc(likers.join(', '))}</div>`:''}
+      ${likers.length?`<div class="likers">Gillas av ${esc(likers.join(', '))}</div>`:''}
       <div class="comments">
         ${cms.map(c=>`<div class="cm"><b>${esc(nameOf(c.user_id))}</b>${esc(c.body)}</div>`).join('')}
         <form class="cform" data-f="${p.id}"><input placeholder="Skriv en kommentar…" maxlength="500"><button>Skicka</button></form>
@@ -423,24 +531,24 @@ async function delPost(pid){
 
 /* ---------- Jag ---------- */
 function renderMe(n,total){
-  const myLikes=S.likes.filter(l=>l.user_id===S.uid).length, myCm=S.comments.filter(c=>c.user_id===S.uid).length;
+  const myLikes=S.likes.filter(l=>l.user_id===S.uid).length;
   const ios=/iphone|ipad/i.test(navigator.userAgent), standalone=window.navigator.standalone||matchMedia('(display-mode: standalone)').matches;
   $('#vMe').innerHTML=`
-    <div class="card"><div class="stat">
+    <div class="card glass fade"><div class="stats">
       <div><b>${n}</b><span>KLARA</span></div><div><b>${total-n}</b><span>KVAR</span></div>
       <div><b>${isEmilia()?S.posts.filter(p=>p.user_id===S.uid).length:myLikes}</b><span>${isEmilia()?'BILDER':'HJÄRTAN'}</span></div>
     </div></div>
-    ${!standalone?`<div class="card"><h3>📲 Lägg appen på hemskärmen</h3>${ios?
+    ${!standalone?`<div class="card glass fade"><h3>Lägg appen på hemskärmen</h3>${ios?
       `<ol><li>Tryck på <b>Dela-knappen</b> (fyrkant med pil upp)</li><li>Välj <b>Lägg till på hemskärmen</b></li><li>Tryck <b>Lägg till</b></li></ol>`:
       `<p>Öppna webbläsarens meny (⋮) och välj <b>Lägg till på startskärmen</b> eller <b>Installera app</b>.</p>`}
-      <p><small>Obs: på hemskärmen behöver du skriva in koden en gång till.</small></p></div>`:''}
-    <div class="card"><h3>Ditt namn</h3>
-      <input id="meName" class="field" value="${esc(S.me.name)}" maxlength="40"><button class="btn ghost" id="meSave">Spara namn</button></div>
-    <div class="card"><h3>Vilka är med?</h3><p>${Object.values(S.members).map(m=>`${m.role==='emilia'?'🦘':'🇸🇪'} ${esc(m.name)}`).join('<br>')}</p></div>
+      <p style="margin-bottom:0"><small>På hemskärmen behöver du skriva in koden en gång till.</small></p></div>`:''}
+    <div class="card glass fade"><h3>Ditt namn</h3>
+      <input id="meName" class="field" value="${esc(S.me.name)}" maxlength="40"><button class="btn" id="meSave">Spara namn</button></div>
+    <div class="card glass fade"><h3>Vilka är med</h3><div class="people">${Object.values(S.members).map(m=>`<span><i class="${m.role==='emilia'?'e':''}">${esc(initials(m.name))}</i>${esc(m.name)}</span>`).join('')}</div></div>
     <button class="btn ghost" id="meOut">Logga ut</button>`;
   $('#meSave').onclick=async()=>{ const name=$('#meName').value.trim(); if(!name) return;
     const { error } = await sb.from('members').update({ name }).eq('user_id',S.uid); if(error) return toast(error.message);
-    S.me.name=name; toast('Sparat!'); loadAll(); };
+    S.me.name=name; toast('Sparat'); loadAll(); };
   $('#meOut').onclick=async()=>{ if(!confirm('Logga ut? Du behöver koden för att komma in igen.')) return; await sb.auth.signOut(); location.reload(); };
 }
 
