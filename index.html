@@ -36,6 +36,7 @@ input,textarea,select{font:inherit;color:inherit}
 #bg{position:fixed;inset:0;z-index:0;overflow:hidden;background:#0b0f14}
 #bg .layer{position:absolute;inset:-2%;background-size:cover;background-position:center;opacity:0;transition:opacity 1s ease, transform 12s ease-out;transform:scale(1.06)}
 #bg .layer.on{opacity:1;transform:scale(1)}
+body.start #bg::after{background:linear-gradient(180deg,rgba(8,11,16,.15) 0%,rgba(8,11,16,.2) 35%,rgba(8,11,16,.8) 70%,rgba(8,11,16,.95) 100%)}
 #bg::after{content:"";position:absolute;inset:0;
   background:linear-gradient(180deg,rgba(8,11,16,.55) 0%,rgba(8,11,16,.35) 28%,rgba(8,11,16,.72) 62%,rgba(8,11,16,.92) 100%)}
 .wrap{position:relative;z-index:1}
@@ -306,7 +307,7 @@ async function boot(){
     const { data } = await sb.from('members').select('*').eq('user_id', S.uid).maybeSingle();
     if(data){ S.me = data; return startApp(); }
   }
-  $('#onboard').classList.remove('hidden');
+  document.body.classList.add('start'); $('#onboard').classList.remove('hidden');
 }
 
 $('#obGo').onclick = async () => {
@@ -327,6 +328,7 @@ $('#obGo').onclick = async () => {
 };
 
 async function startApp(fresh){
+  document.body.classList.remove('start');
   $('#app').classList.remove('hidden'); $('#nav').classList.remove('hidden');
   $('#fab').classList.toggle('hidden', !isEmilia());
   await loadAll();
@@ -398,7 +400,7 @@ function renderMissions(done){
     ${list.length ? groups.map(([g,items])=>`${g?`<div class="section-label">${esc(g)}</div>`:''}${items.map(m=>{ const d=done.has(m.id);
       return `<button class="mission glass fade ${d?'done':''}" data-id="${m.id}">
         <div class="thumb" ${thumbStyle(m,d)}></div>
-        <div><div class="t">${esc(m.title)}</div><div class="c">${esc(m.category)}</div></div>
+        <div><div class="t">${esc(m.title)}</div>${g?'':`<div class="c">${esc(m.category)}</div>`}</div>
         <div class="ring">${d?ICON.check:''}</div></button>`; }).join('')}`).join('')
       : `<div class="empty glass"><h3>${S.cat==='Klara'?'Inget klart än':'Allt klart!'}</h3>${S.cat==='Klara'?'Första uppdraget väntar.':'Alla uppdrag i den här kategorin är gjorda.'}</div>`}`;
   $('#vMissions').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{ S.cat=b.dataset.c; render(); });
@@ -409,7 +411,7 @@ function renderMissions(done){
 
 async function openMission(id){
   const m=S.missions.find(x=>x.id===id); const posts=S.posts.filter(p=>p.mission_id===id);
-  const hero = await resolveImg(missionImg(m), 900);
+  const src = missionImg(m); const hero = src.startsWith('u:') ? url(src,900) : await resolveImg(src,900);
   openSheet(`
     <div class="hero" style="background-image:url('${hero}')"><div class="ht"><div class="eyebrow">${esc(m.category)}</div><h2>${esc(m.title)}</h2></div></div>
     <div class="inner">
